@@ -5,7 +5,7 @@ hl.config({
         gaps_out         = 5,
         border_size      = 2,
         resize_on_border = true,
-        layout           = "dwindle",
+        layout           = "master",
         col = {
             active_border   = "rgba(cdd6f4aa)",
             inactive_border = "rgba(595959aa)",
@@ -26,8 +26,13 @@ hl.config({
             ignore_opacity = true,
         },
     },
-    dwindle = {
-        preserve_split = true,
+    -- Igual ao layout Tile do Krohnkite: principal à esquerda com metade da
+    -- tela, e janelas novas no fim da pilha à direita.
+    master = {
+        orientation = "left",
+        mfact       = 0.5,
+        new_status  = "slave",
+        new_on_top  = false,
     },
     misc = {
         disable_hyprland_logo    = true,

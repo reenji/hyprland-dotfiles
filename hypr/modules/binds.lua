@@ -30,16 +30,34 @@ run(mod .. " + SHIFT + W", scripts .. "wallpaper_random.sh")
 
 -- Janelas
 hl.bind(mod .. " + Q", hl.dsp.window.close())
-hl.bind(mod .. " + SHIFT + Q", hl.dsp.window.kill())
+-- window.kill() mata o processo, e com ele todas as janelas do app. Por isso
+-- só é usado quando a janela em foco é a única do processo.
+hl.bind(mod .. " + SHIFT + Q", function()
+    local win = hl.get_active_window()
+    if not win then return end
+    local count = 0
+    for _, other in ipairs(hl.get_windows()) do
+        if other.pid == win.pid then count = count + 1 end
+    end
+    hl.dispatch(count == 1 and hl.dsp.window.kill() or hl.dsp.window.close())
+end)
 hl.bind(mod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + P", hl.dsp.window.pseudo())
-hl.bind(mod .. " + J", hl.dsp.layout("togglesplit"))
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
-for _, dir in ipairs({ "left", "right", "up", "down" }) do
+-- Foco, troca de posição e tamanho, como no Krohnkite.
+local step  = 50
+local sizes = { left = { -step, 0 }, right = { step, 0 }, up = { 0, -step }, down = { 0, step } }
+for dir, size in pairs(sizes) do
     hl.bind(mod .. " + " .. dir, hl.dsp.focus({ direction = dir }))
+    hl.bind(mod .. " + SHIFT + " .. dir, hl.dsp.window.swap({ direction = dir }))
+    hl.bind(mod .. " + CTRL + " .. dir, hl.dsp.window.resize({ x = size[1], y = size[2], relative = true }), { repeating = true })
 end
+hl.bind(mod .. " + J", hl.dsp.focus({ direction = "down" }))
+hl.bind(mod .. " + K", hl.dsp.focus({ direction = "up" }))
+hl.bind(mod .. " + SHIFT + Return", hl.dsp.layout("swapwithmaster master"))
+hl.bind(mod .. " + R", hl.dsp.layout("orientationnext"))
 
 -- Workspaces
 for i = 1, 10 do
