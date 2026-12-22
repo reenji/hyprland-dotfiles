@@ -1,26 +1,50 @@
 #!/usr/bin/env bash
-# Aplica um wallpaper e guarda uma cópia para a tela de bloqueio.
-# Uso: set_wallpaper.sh <imagem> | --random | --init (só se não houver nenhum)
-set -euo pipefail
+# Aplica um wallpaper: imagem ou GIF (awww) ou vídeo (mpvpaper).
+# Uso: set_wallpaper.sh <arquivo> | --random | --init (restaura o último)
+set -uo pipefail
 dir="$HOME/Pictures/Wallpapers"
+current="$HOME/.cache/wallpaper-current"
 # Fora de ~/.cache/awww: o awww apaga o que não reconhece nessa pasta.
-lock="$HOME/.cache/wallpaper-lock.png"
+still="$HOME/.cache/wallpaper-lock.png"
 
-random() { find "$dir" -maxdepth 1 -type f ! -iname '*.md' | shuf -n 1; }
-
-case "${1:-}" in
-    --random) image=$(random) ;;
-    --init)
-        for _ in {1..50}; do awww query &>/dev/null && break; sleep 0.1; done
-        [ -f "$lock" ] && exit 0
-        image=$(random) ;;
-    *) image="${1:-}" ;;
-esac
-[ -f "$image" ] || exit 0
+random() {
+    find "$dir" -maxdepth 1 -type f \
+        -regextype posix-extended -iregex '.*\.(png|jpe?g|webp|gif|mp4|webm|mkv|mov)' | shuf -n 1
+}
 
 # Logo após o login o monitor pode ainda não estar pronto: tenta por 5 s.
-for _ in {1..10}; do
-    awww img "$image" --transition-type any --transition-duration 2 && break
-    sleep 0.5
-done
-ffmpeg -v error -y -i "$image" -vf "scale='min(1920,iw)':-2" -frames:v 1 "$lock"
+show() {
+    for _ in {1..10}; do
+        awww img "$1" --transition-type any --transition-duration 2 && return
+        sleep 0.5
+    done
+}
+
+case "${1:-}" in
+    --random) file=$(random) ;;
+    --init)
+        for _ in {1..50}; do awww query &>/dev/null && break; sleep 0.1; done
+        file=$(cat "$current" 2>/dev/null)
+        [ -f "$file" ] || file=$(random) ;;
+    *) file="${1:-}" ;;
+esac
+[ -f "$file" ] || exit 1
+file=$(realpath "$file")
+
+# Quadro parado: fundo da tela de bloqueio e o que aparece até o vídeo abrir.
+ffmpeg -v error -y -i "$file" -vf "scale='min(1920,iw)':-2" -frames:v 1 "$still" || exit 1
+pkill -x mpvpaper
+
+case "${file,,}" in
+    *.mp4 | *.webm | *.mkv | *.mov)
+        show "$still"
+        if command -v mpvpaper >/dev/null; then
+            # Pausa quando está coberto ou há janela em tela cheia.
+            setsid -f mpvpaper --auto-pause --auto-mode FULL \
+                -o "no-audio loop-file=inf hwdec=auto panscan=1.0" ALL "$file" &>/dev/null
+        else
+            notify-send -a Wallpaper "Falta o mpvpaper" "Rode ~/dotfiles/scripts/install-viegphunt.sh"
+        fi ;;
+    *) show "$file" ;;
+esac
+echo "$file" > "$current"

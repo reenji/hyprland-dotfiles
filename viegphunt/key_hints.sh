@@ -20,7 +20,7 @@ Super + P               Pseudo-tile
 Super + setas           Mudar o foco
 Super + 1 a 0           Ir para o workspace
 Super + Shift + 1 a 0   Mover a janela para o workspace
-Super + W               Escolher wallpaper
+Super + W               Escolher wallpaper (imagem, GIF ou vídeo)
 Super + Shift + W       Wallpaper aleatório
 Super + N               Central de notificações
 Super + A               Mixer de áudio

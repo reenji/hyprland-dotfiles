@@ -9,7 +9,7 @@ sudo pacman -Syu --needed \
     waybar swaync rofi rofi-emoji awww hyprlock hyprshot jq \
     thunar tumbler gvfs btop discord spotify-launcher \
     ttf-jetbrains-mono-nerd inter-font adw-gtk-theme \
-    cliphist wl-clipboard gpu-screen-recorder ffmpeg libnotify
+    cliphist wl-clipboard gpu-screen-recorder ffmpeg libnotify mpv
 
 # sudo: marca como "instalados por você" os que vieram com o Caelestia e
 # continuam em uso, para a remoção abaixo não levá-los junto.
@@ -29,6 +29,7 @@ done <<'P'
 wlogout 9904ef2a49026b70e5288965423ee503c95f09cd
 apple_cursor 8990f4e4677df6147dc0872a85b586a5adc686d8
 whitesur-icon-theme 96a14475f7e05f7e0315b416c7faf03b5f2b5c60
+mpvpaper 722e4f19d16466d5e96650bc14294bbebe00c822
 P
 rm -rf "$build"
 
