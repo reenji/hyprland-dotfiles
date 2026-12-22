@@ -68,6 +68,8 @@ kwriteconfig6 "${deco[@]}" --key ButtonsOnRight ""
 kwriteconfig6 --file kwinrc --group Plugins --key magiclampEnabled true
 kwriteconfig6 --file kwinrc --group Plugins --key squashEnabled false
 qdbus6 org.kde.KWin /KWin reconfigure
+qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.unloadEffect squash
+qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect magiclamp
 
 # Busca no centro da tela, como o Spotlight (Alt+Espaço).
 kwriteconfig6 --file krunnerrc --group General --key FreeFloating true
