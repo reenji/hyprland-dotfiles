@@ -1,0 +1,11 @@
+kdeglobals
+kwinrc
+plasmarc
+plasmashellrc
+plasma-org.kde.plasma.desktop-appletsrc
+kcminputrc
+krunnerrc
+kdedefaults
+gtk-3.0
+gtk-4.0
+xsettingsd
