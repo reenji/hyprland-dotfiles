@@ -1,47 +1,62 @@
--- Janelas: cantos arredondados, sombra suave, blur e animações com mola.
+-- Visual do ViegPhunt (github.com/ViegPhunt/Dotfiles), convertido para Lua.
 hl.config({
     general = {
-        gaps_in     = 5,
-        gaps_out    = 10,
-        border_size = 1,
+        gaps_in          = 2,
+        gaps_out         = 5,
+        border_size      = 2,
+        resize_on_border = true,
+        layout           = "dwindle",
         col = {
-            active_border   = "rgba(ffffff33)",
-            inactive_border = "rgba(ffffff14)",
+            active_border   = "rgba(cdd6f4aa)",
+            inactive_border = "rgba(595959aa)",
         },
     },
     decoration = {
-        rounding       = 12,
-        rounding_power = 2.4,
+        rounding = 2,
         shadow = {
             enabled      = true,
-            range        = 24,
+            range        = 4,
             render_power = 3,
-            color        = "rgba(00000059)",
+            color        = "rgba(1a1a1aee)",
         },
         blur = {
-            enabled = true,
-            size    = 8,
-            passes  = 3,
+            enabled        = true,
+            size           = 6,
+            passes         = 3,
+            ignore_opacity = true,
         },
     },
+    dwindle = {
+        preserve_split = true,
+    },
     misc = {
-        disable_hyprland_logo   = true,
+        disable_hyprland_logo    = true,
         disable_splash_rendering = true,
     },
 })
 
-hl.curve("mac",  { type = "spring", mass = 1, stiffness = 238, damping = 26 })
-hl.curve("soft", { type = "bezier", points = { { 0.2, 0 }, { 0, 1 } } })
+hl.curve("ease",     { type = "bezier", points = { { 0.25, 0.1 },  { 0.25, 1 } } })
+hl.curve("overshot", { type = "bezier", points = { { 0.13, 0.99 }, { 0.29, 1.05 } } })
 
-hl.animation({ leaf = "windows",    enabled = true, speed = 5, spring = "mac" })
-hl.animation({ leaf = "windowsIn",  enabled = true, speed = 5, spring = "mac",  style = "popin 85%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "soft", style = "popin 85%" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "soft", style = "slide" })
-hl.animation({ leaf = "fade",       enabled = true, speed = 4, bezier = "soft" })
+hl.animation({ leaf = "windows",     enabled = true, speed = 5, bezier = "overshot", style = "gnomed" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 5, bezier = "ease",     style = "slide bottom" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 5, bezier = "overshot", style = "slide" })
+hl.animation({ leaf = "layers",      enabled = true, speed = 5, bezier = "ease",     style = "popin 90%" })
+hl.animation({ leaf = "fade",        enabled = true, speed = 3, bezier = "ease" })
+hl.animation({ leaf = "border",      enabled = true, speed = 2, bezier = "ease" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "overshot", style = "slide" })
 
--- Caelestia
-hl.layer_rule({ match = { namespace = "caelestia-(border-exclusion|area-picker)" }, no_anim = true })
-hl.layer_rule({ match = { namespace = "caelestia-(drawers|background)" }, animation = "fade" })
+-- Vidro fosco na barra, no menu de saída e nas notificações.
+hl.layer_rule({ match = { namespace = "waybar|logout_dialog" }, blur = true })
+hl.layer_rule({ match = { namespace = "swaync-(control-center|notification-window)" }, blur = true, ignore_alpha = 0.5 })
 
--- Dock: vidro fosco, e abaixo do Caelestia para o menu passar por cima.
-hl.layer_rule({ match = { namespace = "dock" }, blur = true, ignore_alpha = 0.3, animation = "slide", order = 1 })
+hl.window_rule({
+    name           = "suppress-maximize-events",
+    match          = { class = ".*" },
+    suppress_event = "maximize",
+})
+hl.window_rule({
+    name     = "fix-xwayland-drags",
+    match    = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
+    no_focus = true,
+})
