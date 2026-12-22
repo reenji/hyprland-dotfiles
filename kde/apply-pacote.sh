@@ -38,6 +38,17 @@ part kvantum-config "$config/Kvantum" --include 'MacSequoia/*'
 part plasmoids "$data/plasma" --exclude 'plasmoids/Plasma.Control.Hub/*' --exclude 'plasmoids/Plasma.Flex.Hub/*'
 fc-cache "$data/fonts"
 
+# --- Transparência: janelas e menus (Kvantum) e barra de título ---
+for f in "$config"/Kvantum/MacSequoia/*.kvconfig; do
+    sed -i -e 's/^reduce_window_opacity=.*/reduce_window_opacity=35/' \
+        -e 's/^reduce_menu_opacity=.*/reduce_menu_opacity=30/' \
+        -e 's/^transparent_dolphin_view=.*/transparent_dolphin_view=true/' "$f"
+done
+perl -0777 -pi -e 's{style="([^"]*fill:#(?:ffffff|f5f5f5)[^"]*)"}{my $s = $1; $s =~ s/fill-opacity:1(?![.\d])/fill-opacity:0.65/; qq(style="$s")}ge' \
+    "$data"/aurorae/themes/MacSequoia-Light*/decoration.svg
+rm -rf "$data/plasma/plasmoids/org.hykm.macdock"
+cp -r "$here/macdock" "$data/plasma/plasmoids/org.hykm.macdock"
+
 # --- Cores, ícones, cursor e fontes ---
 plasma-apply-colorscheme MacSequoiaLight
 plasma-apply-desktoptheme MacSequoia-Light

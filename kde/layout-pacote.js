@@ -1,4 +1,4 @@
-// Barra e dock do pacote plasma6-macos, com os apps deste PC.
+// Barra do pacote plasma6-macos e dock próprio.
 for (const panel of panels())
     panel.remove();
 
@@ -20,6 +20,7 @@ bar.height = 34;
 bar.floating = false;
 bar.lengthMode = "fill";
 bar.hiding = "none";
+bar.opacity = "translucent";
 
 add(bar, "org.kde.plasma.panelspacer", gap);
 // Menu da maçã
@@ -68,18 +69,5 @@ add(bar, "org.kde.plasma.digitalclock", { Appearance: {
 } });
 add(bar, "org.kde.plasma.panelspacer", gap);
 
-// --- Dock: 64 no pacote; aqui um pouco menor ---
-const dock = new Panel;
-dock.location = "bottom";
-dock.height = 52;
-dock.floating = true;
-dock.alignment = "center";
-dock.lengthMode = "fit";
-dock.hiding = "dodgewindows";
-add(dock, "TahoeLauncher", { General: {
-    customButtonImage: "view-app-grid", useCustomButtonImage: true,
-    compactListItems: true, floating: true, numberColumns: 6, useSystemFontSettings: true,
-} });
-add(dock, "org.kde.plasma.icontasks", { General: {
-    launchers: ["org.kde.dolphin", "firefox", "kitty", "discord", "spotify-launcher", "systemsettings"].map(id => `applications:${id}.desktop`),
-} });
+// O dock é um widget próprio (macdock/), invisível na barra.
+add(bar, "org.hykm.macdock");
