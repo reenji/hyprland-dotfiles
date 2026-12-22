@@ -1,0 +1,20 @@
+{
+    "general": {
+        "apps": {
+            "terminal": ["kitty"],
+            "audio": ["pavucontrol"],
+            "explorer": ["dolphin"]
+        },
+        "idle": {
+            "timeouts": [
+                { "timeout": 600, "idleAction": "lock" },
+                { "timeout": 900, "idleAction": "dpms off", "returnAction": "dpms on" }
+            ]
+        }
+    },
+    "services": { "weatherUnits": "Celsius", "clockFormat": "TwentyFourHour" },
+    "dashboard": { "dragThreshold": 8 },
+    "launcher": { "dragThreshold": 8 },
+    "session": { "dragThreshold": 8 },
+    "sidebar": { "dragThreshold": 8 }
+}

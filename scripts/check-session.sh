@@ -9,7 +9,7 @@ mkdir -p ~/.cache
     echo "## monitores"; hyprctl monitors
     echo "## vídeo"; vainfo 2>&1 | grep -E 'Driver version|error|failed'
     echo "## gpu"; nvidia-smi --query-gpu=name,driver_version,memory.used --format=csv
-    echo "## processos"; pgrep -af 'polkit-kde|dunst|xdg-desktop-portal'
+    echo "## processos"; pgrep -af 'polkit-kde|caelestia|quickshell|xdg-desktop-portal'
     echo "## unidades com falha"; systemctl --user --failed --no-legend
     echo "## log"; hyprctl rollinglog | grep -E 'ERR|CRIT' | tail -20
 } 2>&1 | tee ~/.cache/hypr-check.log

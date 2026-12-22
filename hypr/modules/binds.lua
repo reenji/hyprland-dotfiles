@@ -2,7 +2,7 @@ local mod = "SUPER"
 
 hl.bind(mod .. " + Q", hl.dsp.exec_cmd("kitty"))
 hl.bind(mod .. " + E", hl.dsp.exec_cmd("dolphin"))
-hl.bind(mod .. " + R", hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(mod .. " + R", hl.dsp.global("caelestia:launcher"))
 hl.bind(mod .. " + C", hl.dsp.window.close())
 hl.bind(mod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + M", hl.dsp.exit())
