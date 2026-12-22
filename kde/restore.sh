@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Volta o KDE ao que era antes do apply.sh. Depois, saia da sessão e entre de novo.
+# Volta o KDE ao padrão de fábrica; com "pacote", ao visual anterior ao apply-pacote.sh.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 config="${XDG_CONFIG_HOME:-$HOME/.config}"
 backup="$HOME/.local/share/kde-antes-do-mac"
+if [ "${1:-}" = pacote ]; then backup="$HOME/.local/share/kde-antes-do-pacote"; fi
 [ -d "$backup" ] || { echo "Backup não encontrado em $backup"; exit 1; }
 
 # O Plasma regrava as configs ao fechar: precisa estar parado durante a cópia.
