@@ -26,6 +26,17 @@ t() { if [ "$lang" = pt ]; then echo "$2"; else echo "$1"; fi; }
 [ "$EUID" -ne 0 ] || { t "Do not run this with sudo." "Não rode com sudo."; exit 1; }
 here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 
+# Cada idioma tem sua branch, com os comentários do código traduzidos.
+branch=main
+[ "$lang" = pt ] && branch=portugues
+case "$(git -C "$here" branch --show-current 2>/dev/null)" in
+    "$branch") ;;
+    main | portugues)
+        if git -C "$here" switch -q "$branch"; then exec "$here/install.sh" "$@"; fi
+        t "Could not switch to branch $branch; code comments stay as they are." \
+            "Não deu para mudar para a branch $branch; os comentários do código ficam como estão." ;;
+esac
+
 packages() {
     command -v pacman >/dev/null || {
         t "This installer only supports Arch Linux and derivatives." "Este instalador é só para Arch Linux e derivados."
