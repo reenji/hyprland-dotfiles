@@ -1,5 +1,5 @@
-/* Volume display (SwayOSD), in the same glass as the bar (waybar/style.css). */
-@import url("../../.cache/glass.css"); /* colour taken from the wallpaper */
+/* Aviso de volume (SwayOSD), no mesmo vidro da barra (waybar/style.css). */
+@import url("../../.cache/glass.css"); /* cor tirada do wallpaper */
 
 window#osd {
     border-radius: 999px;

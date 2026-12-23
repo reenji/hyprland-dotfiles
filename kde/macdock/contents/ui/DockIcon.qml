@@ -21,7 +21,7 @@ Item {
     width: iconSize * zoom
     height: iconSize * maxZoom
 
-    // Drawn at full size and scaled down, so magnifying does not blur it.
+    // Desenhado no tamanho máximo e reduzido, para não borrar ao ampliar.
     Kirigami.Icon {
         id: icon
 
@@ -40,7 +40,7 @@ Item {
         opacity: root.pressed ? 0.6 : 1
     }
 
-    // App is open
+    // App aberto
     Rectangle {
         visible: root.open
         anchors.horizontalCenter: parent.horizontalCenter
@@ -52,7 +52,7 @@ Item {
         color: Qt.alpha(Kirigami.Theme.textColor, 0.85)
     }
 
-    // Name
+    // Nome
     Rectangle {
         visible: root.hovered && root.zoom > 1.2
         anchors.horizontalCenter: parent.horizontalCenter
@@ -76,7 +76,7 @@ Item {
         }
     }
 
-    // Bounces while the app opens. Finishes the cycle before stopping.
+    // Pulo ao abrir o app. Termina o ciclo antes de parar.
     SequentialAnimation {
         id: bounce
 

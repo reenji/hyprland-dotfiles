@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Installs the packages (Arch Linux) and links the configuration into ~/.config.
-# Run it as a normal user: only the sudo commands change the system.
+# Instala os pacotes (Arch Linux) e liga as configurações em ~/.config.
+# Rode como usuário normal: só os comandos com sudo alteram o sistema.
 set -euo pipefail
 
 lang=en install=yes
@@ -26,7 +26,7 @@ t() { if [ "$lang" = pt ]; then echo "$2"; else echo "$1"; fi; }
 [ "$EUID" -ne 0 ] || { t "Do not run this with sudo." "Não rode com sudo."; exit 1; }
 here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 
-# Each language has its own branch, with the code comments translated.
+# Cada idioma tem sua branch, com os comentários do código traduzidos.
 branch=main
 [ "$lang" = pt ] && branch=portugues
 case "$(git -C "$here" branch --show-current 2>/dev/null)" in
@@ -43,7 +43,7 @@ packages() {
         exit 1
     }
 
-    # sudo: updates the system and installs the official packages.
+    # sudo: atualiza o sistema e instala os pacotes oficiais.
     sudo pacman -Syu --needed \
         hyprland hyprlock hyprshot xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
         polkit-kde-agent plasma-integration \
@@ -56,11 +56,11 @@ packages() {
         cliphist wl-clipboard gpu-screen-recorder ffmpeg libnotify mpv \
         git base-devel
 
-    # AUR, at the revisions reviewed on 2026-12-22. makepkg uses sudo only to install.
+    # AUR, nas revisões lidas em 2026-12-22. O makepkg usa sudo só para instalar.
     local build=~/.cache/viegphunt-build name rev
     mkdir -p "$build"
     gpg --list-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F &>/dev/null ||
-        gpg --keyserver hkps://keys.openpgp.org --recv-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F # wlogout signature
+        gpg --keyserver hkps://keys.openpgp.org --recv-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F # assinatura do wlogout
     while read -r name rev; do
         if pacman -Q "$name" &>/dev/null; then continue; fi
         [ -d "$build/$name/.git" ] || git clone "https://aur.archlinux.org/$name.git" "$build/$name"
@@ -74,15 +74,15 @@ mpvpaper 722e4f19d16466d5e96650bc14294bbebe00c822
 P
     rm -rf "$build"
 
-    # sudo: generates the Portuguese locale, used by apps in the Hyprland session.
-    # The language of the rest of the system does not change.
+    # sudo: gera o idioma português, usado pelos apps na sessão do Hyprland.
+    # O idioma do resto do sistema não muda.
     if [ "$lang" = pt ] && ! locale -a | grep -qx pt_BR.utf8; then
         sudo sed -i 's/^#[[:space:]]*\(pt_BR\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
         sudo locale-gen
     fi
 }
 
-# link <item> [target]: links ~/.config/<target> to this repository. Whatever was there goes to the backup.
+# link <item> [destino]: liga ~/.config/<destino> a este repositório. O que já existia vai para o backup.
 backup="$HOME/.config/backup-dotfiles-$(date +%Y%m%d-%H%M%S)"
 link() {
     local source="$here/$1" target="$HOME/.config/${2:-$1}"
@@ -106,14 +106,14 @@ done
 link "fastfetch/config-$lang.jsonc" fastfetch/config.jsonc
 mkdir -p ~/Pictures/Wallpapers ~/Pictures/Screenshots ~/.cache "$HOME/Videos/gif terminal"
 touch ~/.cache/glass.css
-# Copies, not links: the random pick only takes regular files. Yours are never overwritten.
+# Cópias, não links: o aleatório só aceita arquivos normais. Os seus nunca são sobrescritos.
 cp --update=none "$here"/wallpapers/* ~/Pictures/Wallpapers/
 
-# PC specs when the terminal opens, and the gif-terminal command.
+# Specs do PC ao abrir o terminal e o comando gif-terminal.
 grep -qsF fastfetch/shell.sh ~/.bashrc ||
     printf '\n[ -f ~/.config/fastfetch/shell.sh ] && . ~/.config/fastfetch/shell.sh\n' >> ~/.bashrc
 
-# Read by viegphunt/lang.sh and hypr/modules/session.lua.
+# Lido por viegphunt/lang.sh e hypr/modules/session.lua.
 echo "$lang" > ~/.config/dotfiles-lang
 
 echo

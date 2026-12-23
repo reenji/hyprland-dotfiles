@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Opens pavucontrol with the glass theme (themes/Vidro/gtk-4.0/gtk-dark.css).
+# Abre o pavucontrol com o tema de vidro (themes/Vidro/gtk-4.0/gtk-dark.css).
 mkdir -p ~/.cache
 touch ~/.cache/glass.css
 export GTK_THEME=Vidro:dark

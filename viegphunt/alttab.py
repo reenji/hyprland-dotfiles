@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Alt+Tab list. It only draws: hypr/modules/alttab.lua picks the window, sending
-"show <n> <addresses>", "select <n>" and "hide" through the event socket."""
+"""Lista do Alt+Tab. Só desenha: quem escolhe a janela é hypr/modules/alttab.lua,
+que manda "show <n> <endereços>", "select <n>" e "hide" pelo socket de eventos."""
 import json
 import os
 import socket
@@ -17,8 +17,8 @@ CSS = """
 @import url("file://HOME/.config/colors/colors.css");
 @import url("file://HOME/.cache/glass.css");
 window { background: transparent; }
-/* Glass: almost transparent (Hyprland does the blur), lit from above. The margin
-   leaves room for the shadow. */
+/* Vidro: quase transparente (o desfoque vem do Hyprland), com a luz batendo
+   em cima. A margem dá espaço para a sombra. */
 .panel {
     margin: 40px;
     padding: 18px 18px 14px;
@@ -103,10 +103,10 @@ class Switcher(Gtk.Window):
     def show_list(self, index, addresses):
         if self.get_child():
             self.get_child().destroy()
-        # Reloaded every time it opens: the colour follows the wallpaper.
+        # Relido a cada abertura: a cor muda com o wallpaper.
         try:
             self.css.load_from_data(CSS.encode())
-        except GLib.Error as error:  # without ~/.cache/glass.css, use the default
+        except GLib.Error as error:  # sem ~/.cache/glass.css vale a cor padrão
             print("alttab:", error, flush=True)
         info = clients()
         windows = [info.get(a, {}) for a in addresses]
@@ -115,7 +115,7 @@ class Switcher(Gtk.Window):
         grid = Gtk.Grid(row_spacing=6, column_spacing=6, halign=Gtk.Align.CENTER)
         for i, item in enumerate(self.items):
             grid.attach(item, i % COLUMNS, i // COLUMNS, 1, 1)
-        # Title of the chosen window only; it does not widen the panel.
+        # Título só da janela escolhida; não alarga o painel.
         self.title = Gtk.Label(ellipsize=Pango.EllipsizeMode.END, max_width_chars=1, hexpand=True)
         self.title.get_style_context().add_class("title")
         panel = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
@@ -154,14 +154,14 @@ def main():
     def read(*_):
         nonlocal pending
         chunk = events.recv(65536)
-        if not chunk:  # Hyprland exited
+        if not chunk:  # o Hyprland fechou
             Gtk.main_quit()
             return False
         *lines, pending = (pending + chunk).split(b"\n")
         for line in lines:
             try:
                 switcher.handle(line.decode(errors="replace"))
-            except Exception as error:  # one error must not kill the list
+            except Exception as error:  # um erro não pode derrubar a lista
                 print("alttab:", error, flush=True)
         return True
 

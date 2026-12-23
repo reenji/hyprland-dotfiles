@@ -1,4 +1,4 @@
--- ViegPhunt's look (github.com/ViegPhunt/Dotfiles), converted to Lua.
+-- Visual do ViegPhunt (github.com/ViegPhunt/Dotfiles), convertido para Lua.
 hl.config({
     general = {
         gaps_in          = 2,
@@ -25,8 +25,8 @@ hl.config({
             ignore_opacity = true,
         },
     },
-    -- Same as Krohnkite's Tile layout: main window on the left half of the
-    -- screen, new windows at the end of the stack on the right.
+    -- Igual ao layout Tile do Krohnkite: principal à esquerda com metade da
+    -- tela, e janelas novas no fim da pilha à direita.
     master = {
         orientation = "left",
         mfact       = 0.5,
@@ -39,8 +39,8 @@ hl.config({
     },
 })
 
--- Border of the focused window in the wallpaper color. Global: viegphunt/glass_colors.py
--- calls it again on every change.
+-- Borda da janela em foco na cor do wallpaper. Global: viegphunt/glass_colors.py
+-- a chama de novo a cada troca.
 function glass_border()
     local file = io.open(os.getenv("HOME") .. "/.cache/glass.css")
     local accent = file and file:read("a"):match("glass_accent #(%x+)") or "cdd6f4"
@@ -60,20 +60,20 @@ hl.animation({ leaf = "fade",        enabled = true, speed = 3, bezier = "ease" 
 hl.animation({ leaf = "border",      enabled = true, speed = 2, bezier = "ease" })
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "overshot", style = "slide" })
 
--- Frosted glass on the bar, the logout menu and the notifications.
+-- Vidro fosco na barra, no menu de saída e nas notificações.
 hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true })
--- ignore_alpha: only the bar's islands are blurred, not the gaps between them.
+-- ignore_alpha: só as ilhas da barra são desfocadas, não o vão entre elas.
 hl.layer_rule({ match = { namespace = "waybar" }, blur = true, blur_popups = true, ignore_alpha = 0.3 })
 hl.layer_rule({ match = { namespace = "swaync-(control-center|notification-window)" }, blur = true, ignore_alpha = 0.5 })
--- The notification center slides down from the top and back up, like the mixer.
+-- A central desce de cima e volta para lá, como o mixer.
 hl.layer_rule({ match = { namespace = "swaync-control-center" }, animation = "slide top" })
--- The panel slides out of the bar by itself; Hyprland's animation would move the whole screen.
+-- O painel desce da barra sozinho; a animação do Hyprland moveria a tela toda.
 hl.layer_rule({ match = { namespace = "volume-panel" }, blur = true, ignore_alpha = 0.3, no_anim = true })
 hl.layer_rule({ match = { namespace = "swayosd" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.3 })
 
--- Terminal (kitty/kitty.conf) and full mixer (viegphunt/mixer.sh), in glass, with the
--- corners of the bar's islands.
+-- Terminal (kitty/kitty.conf) e mixer completo (viegphunt/mixer.sh), de vidro, com
+-- os cantos das ilhas da barra.
 hl.window_rule({
     name     = "glass-windows",
     match    = { class = "^(kitty|org.pulseaudio.pavucontrol)$" },

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Changes the GIF that fastfetch shows when the terminal opens.
-# Usage: gif_terminal.sh <name> [speed]; without a name, lists the folder.
+# Troca o GIF que o fastfetch mostra ao abrir o terminal.
+# Uso: gif_terminal.sh <nome> [velocidade]; sem nome, lista a pasta.
 set -uo pipefail
 . ~/.config/viegphunt/lang.sh
 dir="$HOME/Videos/gif terminal"
@@ -20,7 +20,7 @@ list() {
     fi
 }
 
-# The extension and upper/lower case do not matter.
+# Tanto faz a extensão e maiúscula ou minúscula.
 search() {
     local f name
     for f in "${files[@]}"; do
@@ -35,8 +35,8 @@ search() {
 
 [ $# -gt 0 ] || { list; exit; }
 
-# Names with spaces work without quotes. A number at the end is the speed,
-# unless it is part of the name.
+# Nome com espaço funciona sem aspas. Um número no fim é a velocidade,
+# a não ser que faça parte do nome.
 speed=1
 if ! search "$*"; then
     last="${*: -1}"

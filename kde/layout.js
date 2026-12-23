@@ -1,8 +1,8 @@
-// Menu bar at the top and dock at the bottom, as in macOS.
+// Barra de menus no topo e dock embaixo, como no macOS.
 for (const panel of panels())
     panel.remove();
 
-// --- Menu bar ---
+// --- Barra de menus ---
 const bar = new Panel;
 bar.location = "top";
 bar.height = 28;
@@ -22,7 +22,7 @@ bar.addWidget("org.kde.plasma.systemtray");
 const clock = bar.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];
 clock.writeConfig("showDate", true);
-clock.writeConfig("dateDisplayFormat", 1); // next to the time
+clock.writeConfig("dateDisplayFormat", 1); // ao lado da hora
 clock.writeConfig("dateFormat", "custom");
 clock.writeConfig("customDateFormat", "ddd d MMM");
 clock.writeConfig("use24hFormat", 2);

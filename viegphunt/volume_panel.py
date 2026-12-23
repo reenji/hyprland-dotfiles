@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Per-app volume mixer that drops down from the bar's right island.
-Opening it again, clicking outside or pressing Esc closes it."""
+"""Mixer de volume por app, que desce da ilha direita da barra.
+Abrir de novo, clicar fora ou apertar Esc fecha."""
 import json
 import os
 import subprocess
@@ -14,8 +14,8 @@ from gi.repository import Gdk, Gio, GLib, Gtk, GtkLayerShell, Pango  # noqa: E40
 
 HOME = os.path.expanduser("~")
 SCRIPTS = f"{HOME}/.config/viegphunt"
-DOCK = f"{HOME}/.cache/waybar-dock.css"  # imported by waybar/style.css
-# While the panel is open, the island loses its bottom corner so both look like one.
+DOCK = f"{HOME}/.cache/waybar-dock.css"  # importado por waybar/style.css
+# Com o painel aberto, a ilha perde o canto de baixo para os dois virarem um só.
 DOCK_OPEN = ".modules-right { border-bottom-right-radius: 0; }\n"
 EFFECTS_SINK = "easyeffects_sink"
 CSS = """
@@ -27,7 +27,7 @@ window { background: transparent; }
     font-size: 13px;
     font-weight: 600;
 }
-/* Same glass as the bar (waybar/style.css); the top border is the island's. */
+/* Mesmo vidro da barra (waybar/style.css); em cima, a borda é a da ilha. */
 .panel {
     padding: 14px;
     border-radius: 0 0 16px 16px;
@@ -36,7 +36,7 @@ window { background: transparent; }
     background-image: linear-gradient(160deg, alpha(white, 0.10), alpha(white, 0.03) 45%, alpha(white, 0.07));
     background-color: alpha(@glass_tint, 0.60);
 }
-/* The content fades in while the glass comes down. */
+/* O conteúdo surge aos poucos enquanto o vidro desce. */
 .panel > * { opacity: 0; transition: opacity 180ms ease-out; }
 .open .panel > * { opacity: 1; transition: opacity 320ms ease-out 80ms; }
 label, .icon { color: white; text-shadow: 0 1px 3px alpha(black, 0.6); }
@@ -96,7 +96,7 @@ def pactl(*args):
 
 
 def run(*command):
-    """Starts a program that keeps running after the panel closes."""
+    """Abre um programa que continua depois de o painel fechar."""
     subprocess.Popen(command, start_new_session=True, stdin=subprocess.DEVNULL,
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -117,8 +117,8 @@ def app_index():
 
 
 def identify(props, index):
-    """Name and icon of the app behind a sound. The executable comes first:
-    Discord, for example, calls itself "WEBRTC VoiceEngine"."""
+    """Nome e ícone do app dono do som. O executável vem primeiro: o Discord,
+    por exemplo, se apresenta como "WEBRTC VoiceEngine"."""
     name = props.get("application.name") or props.get("node.name") or "?"
     app = index.get(props.get("application.process.binary", "").lower())
     if app:
@@ -133,7 +133,7 @@ def identify(props, index):
 
 
 def group_streams(streams, index):
-    """One row per app, even if it plays several sounds (browser tabs)."""
+    """Uma linha por app, mesmo que ele toque vários sons (abas do navegador)."""
     groups = {}
     for stream in streams:
         name, icon = identify(stream["properties"], index)
@@ -145,7 +145,7 @@ def group_streams(streams, index):
 
 
 class Volume(Gtk.Box):
-    """Icon (click to mute), name, slider and percentage."""
+    """Ícone (clique silencia), nome, controle e porcentagem."""
 
     def __init__(self, kind, name, icon):
         super().__init__(spacing=8)
@@ -174,7 +174,7 @@ class Volume(Gtk.Box):
         style = self.get_style_context()
         (style.add_class if mute else style.remove_class)("muted")
         self.button.set_tooltip_text(t("Unmute", "Ativar o som") if mute else t("Mute", "Silenciar"))
-        # While the slider is being dragged, its value beats the server's.
+        # Enquanto a pessoa arrasta, o valor dela vale mais que o do servidor.
         if GLib.get_monotonic_time() - self.touched > 300_000:
             self.updating = True
             self.scale.set_value(volume)
@@ -205,7 +205,7 @@ class Volume(Gtk.Box):
 class Panel(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title=t("Volume mixer", "Mixer de volume"))
-        # Covers the whole screen, transparent, to notice clicks outside.
+        # Ocupa a tela inteira, transparente, para perceber o clique fora.
         GtkLayerShell.init_for_window(self)
         GtkLayerShell.set_namespace(self, "volume-panel")
         GtkLayerShell.set_layer(self, GtkLayerShell.Layer.OVERLAY)
@@ -254,11 +254,11 @@ class Panel(Gtk.ApplicationWindow):
                       scroll, self.line(), self.section(t("Play sound on", "Saída de som")),
                       self.sinks, self.line(), self.effects, self.osd, more):
             panel.add(child)
-        # Clicks inside the panel stop here and never reach the window.
+        # O clique dentro do painel para aqui e não chega à janela.
         inside = Gtk.EventBox()
         inside.connect("button-press-event", lambda *_: True)
         inside.add(panel)
-        # Touches the bar's island (.modules-right margins in waybar/style.css).
+        # Encosta na ilha da barra (margens de .modules-right em waybar/style.css).
         self.slide = Gtk.Revealer(transition_type=Gtk.RevealerTransitionType.SLIDE_DOWN,
                                   transition_duration=380, halign=Gtk.Align.END,
                                   valign=Gtk.Align.START, margin_top=46, margin_end=8)
@@ -315,9 +315,9 @@ class Panel(Gtk.ApplicationWindow):
 
     def on_event(self, fd, condition):
         data = os.read(fd, 65536)
-        if not data:  # the sound server went down
+        if not data:  # o servidor de som caiu
             return False
-        # Every pactl call raises "client" events: following them would never end.
+        # Cada pactl gera eventos "client": segui-los seria um laço sem fim.
         if (b"sink" in data or b"server" in data) and not self.queued:
             self.queued = GLib.timeout_add(60, self.refresh)
         return True
@@ -327,7 +327,7 @@ class Panel(Gtk.ApplicationWindow):
         try:
             sinks = json.loads(pactl("-f", "json", "list", "sinks"))
             streams = json.loads(pactl("-f", "json", "list", "sink-inputs"))
-        except json.JSONDecodeError as error:  # sound server restarting
+        except json.JSONDecodeError as error:  # servidor de som reiniciando
             print("volume_panel:", error, flush=True)
             return False
         default = pactl("get-default-sink")
@@ -399,7 +399,7 @@ class Panel(Gtk.ApplicationWindow):
 
 
 class Mixer(Gtk.Application):
-    """Single instance: opening it again closes the open one."""
+    """Uma instância só: abrir de novo fecha a que está aberta."""
 
     def __init__(self):
         super().__init__(application_id="io.github.reenji.VolumePanel")
@@ -420,18 +420,18 @@ class Mixer(Gtk.Application):
 
 
 def check():
-    """volume_panel.py --check: checks the grouping by app."""
+    """volume_panel.py --check: confere o agrupamento por app."""
     def stream(index, value, mute, **props):
         return {"index": index, "mute": mute, "volume": {"mono": {"value": value}},
                 "properties": {k.replace("_", "."): v for k, v in props.items()}}
     groups = group_streams([
-        stream(1, 65536, True, application_name="Tab"),
-        stream(2, 32768, False, application_name="Tab"),
-        stream(3, 0, True, node_name="loose"),
+        stream(1, 65536, True, application_name="Aba"),
+        stream(2, 32768, False, application_name="Aba"),
+        stream(3, 0, True, node_name="solto"),
     ], {})
-    assert list(groups) == ["Tab", "loose"]
-    assert groups["Tab"]["ids"] == ["1", "2"] and groups["Tab"]["volume"] == 100
-    assert not groups["Tab"]["mute"] and groups["loose"]["mute"]
+    assert list(groups) == ["Aba", "solto"]
+    assert groups["Aba"]["ids"] == ["1", "2"] and groups["Aba"]["volume"] == 100
+    assert not groups["Aba"]["mute"] and groups["solto"]["mute"]
 
 
 if __name__ == "__main__":

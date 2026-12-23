@@ -1,5 +1,5 @@
 configuration {
-    /* One click picks the entry (rofi default is a double click) */
+    /* Um clique escolhe o item (o padrão do rofi é clique duplo) */
     me-select-entry: "";
     me-accept-entry: "MousePrimary";
     scroll-method: 1;
@@ -14,7 +14,7 @@ configuration {
 
 @import "~/.config/colors/colors.rasi"
 
-/* Same glass as the bar and Alt+Tab. The blur comes from Hyprland
+/* Mesmo vidro da barra e do Alt+Tab. O desfoque vem do Hyprland
    (hypr/modules/look.lua). */
 * {
     font: "JetbrainsMono Nerd Font 15";

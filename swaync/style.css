@@ -1,7 +1,7 @@
-/* Same glass as the bar (waybar/style.css) and the mixer (viegphunt/volume_panel.py).
-   The blur comes from Hyprland (hypr/modules/look.lua). */
+/* Mesmo vidro da barra (waybar/style.css) e do mixer (viegphunt/volume_panel.py).
+   O desfoque vem do Hyprland (hypr/modules/look.lua). */
 @import url("../colors/colors.css");
-@import url("../../.cache/glass.css"); /* colour taken from the wallpaper */
+@import url("../../.cache/glass.css"); /* cor tirada do wallpaper */
 
 * {
     outline: none;
@@ -13,7 +13,7 @@
     background: transparent;
 }
 
-/* Panel and on-screen popups */
+/* Painel e avisos soltos na tela */
 .control-center,
 .floating-notifications .notification {
     border-radius: 16px;
@@ -21,7 +21,7 @@
     background-image: linear-gradient(160deg, alpha(white, 0.16), alpha(white, 0.03) 45%, alpha(white, 0.07));
     background-color: alpha(@glass_tint, 0.60);
     box-shadow: inset 0 1px 0 alpha(white, 0.35), 0 1px 4px alpha(black, 0.25);
-    /* Without this GTK4 cancels the Hyprland blur; it ignores a radius below 20. */
+    /* Sem isto o GTK4 anula o desfoque do Hyprland; abaixo de 20 de raio ele ignora. */
     backdrop-filter: blur(20px);
 }
 
@@ -29,14 +29,14 @@
     padding: 0 6px;
 }
 
-/* swaync makes the content as tall as the whole panel: anything around it
-   (padding and border) would make it scroll and cut the top. */
+/* O swaync dá ao conteúdo a altura do painel inteiro: o que sobrasse em volta
+   (margem e borda) faria ele rolar e cortar o topo. */
 .control-center .widgets {
     margin: -1px 0;
     padding: 6px 0;
 }
 
-/* Notifications */
+/* Notificações */
 .control-center .notification-row .notification-background {
     padding: 4px 6px;
 }
@@ -88,7 +88,7 @@
     background-color: alpha(@red, 0.60);
 }
 
-/* Controls */
+/* Controles */
 scale trough {
     margin: 0 8px;
     border-radius: 6px;
@@ -121,7 +121,7 @@ tooltip {
     padding: 6px 8px;
 }
 
-/* Mute buttons */
+/* Botões de mudo */
 .widget-buttons-grid > flowbox > flowboxchild > button {
     min-width: 60px;
     min-height: 24px;
@@ -141,7 +141,7 @@ tooltip {
     background-image: linear-gradient(160deg, alpha(@glass_accent, 0.45), alpha(@glass_accent, 0.16));
 }
 
-/* Music, like macOS's Now Playing: cover, title and artist, and three solid buttons. */
+/* Música, como o Reproduzindo do macOS: capa, título e artista, e três botões cheios. */
 .widget-mpris .widget-mpris-player {
     margin: 4px 0;
     border-radius: 16px;
@@ -151,7 +151,7 @@ tooltip {
 }
 
 .widget-mpris .mpris-background {
-    opacity: 0; /* no blurred cover behind */
+    opacity: 0; /* sem a capa borrada no fundo */
 }
 
 .widget-mpris .mpris-overlay {
@@ -183,9 +183,9 @@ tooltip {
 }
 
 .widget-mpris .mpris-overlay > box > button image {
-    -gtk-icon-size: 24px; /* the theme has a solid "play" at this size */
-    -gtk-icon-shadow: 0.8px 0 white, -0.8px 0 white; /* thicker pause */
-    transform: scale(1.5); /* as big as back and forward */
+    -gtk-icon-size: 24px; /* nesse tamanho o tema tem o "tocar" cheio */
+    -gtk-icon-shadow: 0.8px 0 white, -0.8px 0 white; /* pausa mais grossa */
+    transform: scale(1.5); /* do tamanho de voltar e avançar */
 }
 
 .widget-mpris .mpris-overlay > box > button:hover {
@@ -196,8 +196,8 @@ tooltip {
     opacity: 0.35;
 }
 
-/* Back and forward. swaync hides shuffle and repeat for some players: there are
-   5 buttons or 3. */
+/* Voltar e avançar. O swaync esconde aleatório e repetir em alguns players:
+   são 5 botões ou 3. */
 .widget-mpris .mpris-overlay button:nth-child(2):nth-last-child(4),
 .widget-mpris .mpris-overlay button:first-child:nth-last-child(3) {
     background-image: url("backward.svg");
@@ -224,7 +224,7 @@ tooltip {
     opacity: 0;
 }
 
-/* macOS has no shuffle, repeat or arrows between players (scroll to switch). */
+/* O macOS não tem aleatório, repetir nem setas entre players (role o mouse para trocar). */
 .widget-mpris .mpris-overlay button:first-child:nth-last-child(5),
 .widget-mpris .mpris-overlay button:nth-child(5),
 .widget-mpris > box > button {
@@ -247,7 +247,7 @@ tooltip {
     border: none;
 }
 
-/* Do not disturb */
+/* Não perturbe */
 .widget-dnd > label {
     font-size: 13px;
     font-weight: 600;
@@ -271,7 +271,7 @@ tooltip {
     background: white;
 }
 
-/* Title and clear button */
+/* Título e lixeira */
 .widget-title > label {
     font-size: 15px;
     font-weight: bold;

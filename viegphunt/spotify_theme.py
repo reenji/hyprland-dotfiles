@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Builds the Vidro ("glass") theme for Spotify (Spicetify) from the wallpaper.
-Usage: spotify_theme.py <still image> [output folder, only for testing]
-A running Spotify is not restarted: the new colours show up when it is reopened."""
+"""Gera o tema Vidro do Spotify (Spicetify) a partir do wallpaper.
+Uso: spotify_theme.py <imagem parada> [pasta de saída, só para testar]
+O Spotify aberto não é reiniciado: a cor nova aparece quando ele for reaberto."""
 import base64
 import colorsys
 import os
@@ -28,9 +28,9 @@ def pixels(image, filters):
 
 
 def accent(image):
-    """Most common vivid colour. Almost colourless wallpaper: light grey."""
+    """Cor viva que mais aparece. Wallpaper quase sem cor: cinza claro."""
     points = pixels(image, "scale=320:180")
-    bins = [[0.0, 0.0, 0.0, 0.0] for _ in range(BINS)]  # weight, r, g, b
+    bins = [[0.0, 0.0, 0.0, 0.0] for _ in range(BINS)]  # peso, r, g, b
     for rgb in points:
         h, s, v = colorsys.rgb_to_hsv(*rgb)
         if s > 0.45 and v > 0.35:
@@ -46,10 +46,10 @@ def accent(image):
 
 
 def wall(image):
-    """Blurred wallpaper, dark enough for white text."""
+    """Wallpaper desfocado, escurecido o bastante para o texto branco."""
     light = sorted(0.21 * r + 0.72 * g + 0.07 * b for r, g, b in pixels(image, SIZE + ",scale=64:36"))
     dim = min(0.85, 0.40 / max(light[int(len(light) * 0.95)], 0.01))
-    # Saturates and darkens directly in RGB: in YUV the greys turn greenish.
+    # Satura e escurece direto em RGB: em YUV os cinzas ficam esverdeados.
     sat, luma = 1.25, (0.21, 0.72, 0.07)
     mix = ":".join(f"{o}{i}={dim * (luma[k] * (1 - sat) + (sat if o == i else 0)):.4f}"
                    for o in "rgb" for k, i in enumerate("rgb"))
@@ -59,7 +59,7 @@ def wall(image):
 
 
 def tint():
-    """Colour of the bar glass (glass_colors.py), darker."""
+    """Cor do vidro da barra (glass_colors.py), mais escura."""
     try:
         with open(os.path.expanduser("~/.cache/glass.css")) as file:
             color = re.search(r"glass_tint #(\w{6})", file.read())[1]
@@ -90,7 +90,7 @@ def scheme(image, base):
 
 
 def write(path, text):
-    """Writes only if it changed; tells whether it wrote."""
+    """Grava só se mudou; diz se gravou."""
     try:
         with open(path) as file:
             if file.read() == text:
@@ -104,7 +104,7 @@ def write(path, text):
 
 image = sys.argv[1]
 out = sys.argv[2] if len(sys.argv) > 2 else THEME
-# Hyprland may not have the Spicetify folder in its PATH.
+# O Hyprland pode não ter a pasta do Spicetify no PATH.
 spicetify = shutil.which("spicetify") or os.path.expanduser("~/.spicetify/spicetify")
 if out == THEME and not (os.access(spicetify, os.X_OK) and os.path.isdir(CONFIG)):
     sys.exit()
@@ -116,7 +116,7 @@ css += f"\n:root {{\n    --tint: {', '.join(map(str, base))};\n    --wall: url(\
 os.makedirs(out, exist_ok=True)
 changed = [write(out + "/color.ini", scheme(image, base)), write(out + "/user.css", css)]
 
-# Only touches the Spotify files if this is the chosen theme.
+# Só mexe nos arquivos do Spotify se este for o tema escolhido.
 if out == THEME and any(changed):
     with open(CONFIG + "/config-xpui.ini") as file:
         chosen = re.search(r"^current_theme\s*=\s*Vidro\s*$", file.read(), re.M)

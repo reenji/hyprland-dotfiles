@@ -1,10 +1,10 @@
--- Hyprland only: KDE's Qt apps keep the Plasma theme.
+-- Só vale no Hyprland: apps Qt do KDE mantêm o tema do Plasma.
 hl.env("QT_QPA_PLATFORMTHEME", "kde")
 hl.env("XCURSOR_THEME", "macOS")
 hl.env("XCURSOR_SIZE", "24")
 
--- Portuguese (install.sh --portuguese): apps also open in Portuguese, if the
--- system has that locale generated.
+-- Português (install.sh --portuguese): os apps também abrem em português, se o
+-- sistema tiver esse idioma gerado.
 local file = io.open(os.getenv("HOME") .. "/.config/dotfiles-lang")
 if file then
     local lang = file:read("l")

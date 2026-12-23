@@ -1,9 +1,9 @@
--- Minimizing, which Hyprland lacks: the window goes to a special workspace that
--- is never shown, and stays in the bar (Waybar's wlr/taskbar).
+-- Minimizar, que o Hyprland não tem: a janela vai para um workspace especial
+-- que nunca é exibido e continua na barra (wlr/taskbar da waybar).
 local name = "minimized"
 local box  = "special:" .. name
-local last = {} -- addresses, oldest to newest
-local from = {} -- address -> scratchpad the window came from
+local last = {} -- endereços, do mais antigo ao mais recente
+local from = {} -- endereço -> scratchpad de onde a janela saiu
 
 local function is_minimized(win)
     return win and win.workspace and win.workspace.name == box
@@ -12,8 +12,8 @@ end
 local function minimize(win)
     if not win or not win.workspace or is_minimized(win) then return end
     local pad = win.workspace.special and win.workspace.name or nil
-    -- Alone in its scratchpad: just close it. Moving the window would leave it
-    -- empty, and its shortcut would open the app again.
+    -- Sozinha no scratchpad, basta fechá-lo: movê-la o deixaria vazio, e o
+    -- atalho dele abriria o app de novo.
     if pad and #hl.get_workspace_windows(pad) == 1 then
         if win.workspace.visible then
             hl.dispatch(hl.dsp.workspace.toggle_special((win.workspace.name:gsub("^special:", ""))))
@@ -27,12 +27,12 @@ end
 
 local function restore(win)
     if not is_minimized(win) then return end
-    -- Back to its original scratchpad; other windows, to the current workspace.
+    -- Volta ao scratchpad de origem; as demais, ao workspace atual.
     local ws = from[win.address] or hl.get_active_workspace()
     if not ws then return end
     from[win.address] = nil
     hl.dispatch(hl.dsp.window.move({ workspace = ws, follow = false, window = win }))
-    -- Focusing a minimized window opens the special workspace; close it again.
+    -- Focar uma janela minimizada abre o workspace especial; fecha de novo.
     local open = hl.get_active_special_workspace()
     if open and open.name == box then
         hl.dispatch(hl.dsp.workspace.toggle_special(name))
@@ -40,12 +40,12 @@ local function restore(win)
     hl.dispatch(hl.dsp.focus({ window = win }))
 end
 
--- Requests from the bar or from the app's own minimize button.
+-- Pedido vindo da barra ou do botão de minimizar do próprio app.
 hl.on("window.minimize", function(win, state)
     if state then minimize(win) else restore(win) end
 end)
 
--- Clicking in the bar focuses the window; if it was minimized, it comes back.
+-- Clicar na barra foca a janela; se estava minimizada, ela volta.
 hl.on("window.active", restore)
 
 hl.bind("SUPER + Z", function() minimize(hl.get_active_window()) end)

@@ -5,7 +5,7 @@ hl.monitor({
     scale    = 1,
 })
 
--- Any other monitor that gets connected.
+-- Qualquer outro monitor que for conectado.
 hl.monitor({
     output   = "",
     mode     = "preferred",

@@ -1,7 +1,7 @@
-/* Same glass as Alt+Tab (viegphunt/alttab.py): an almost transparent panel, lit
-   from above. Hyprland does the blur (hypr/modules/look.lua). */
+/* Mesmo vidro do Alt+Tab (viegphunt/alttab.py): painel quase transparente, com
+   a luz batendo em cima. O desfoque vem do Hyprland (hypr/modules/look.lua). */
 @import "../colors/colors.css";
-@import "../../.cache/glass.css"; /* colour taken from the wallpaper */
+@import "../../.cache/glass.css"; /* cor tirada do wallpaper */
 
 * {
     font-family: "Inter", "JetBrainsMono Nerd Font";
@@ -17,7 +17,7 @@ window#waybar {
     background: transparent;
 }
 
-/* The three islands */
+/* As três ilhas */
 .modules-left,
 .modules-center,
 .modules-right {
@@ -28,7 +28,7 @@ window#waybar {
     background-image: linear-gradient(160deg, alpha(white, 0.16), alpha(white, 0.03) 45%, alpha(white, 0.07));
     background-color: alpha(@glass_tint, 0.60);
     box-shadow: inset 0 1px 0 alpha(white, 0.35), 0 1px 4px alpha(black, 0.25);
-    transition: border-radius 260ms ease-out; /* the corner changes with the mixer */
+    transition: border-radius 260ms ease-out; /* o canto muda com o mixer */
 }
 
 #custom-power,
@@ -57,7 +57,7 @@ window#waybar {
 #custom-power {
     min-width: 20px;
     background-image: url("tux.svg");
-    background-size: 18px 20px; /* same size as in tux.svg: no rescaling, stays sharp */
+    background-size: 18px 20px; /* igual ao tamanho no tux.svg: sem reescalar, fica nítido */
     background-position: center;
     background-repeat: no-repeat;
 }
@@ -102,15 +102,15 @@ window#waybar {
     background-color: alpha(@red, 0.6);
 }
 
-@import "../../.cache/waybar-dock.css"; /* joins the island to the open mixer */
+@import "../../.cache/waybar-dock.css"; /* junta a ilha ao mixer aberto */
 
-/* Outline of today in the calendar (waybar/config) */
+/* Contorno do dia de hoje no calendário (waybar/config) */
 #clock.calendar-today {
     color: @glass_accent;
-    transition: none; /* the bar reads the colour right away */
+    transition: none; /* a barra lê a cor na hora */
 }
 
-/* Calendar and other tooltips */
+/* Calendário e outros balões */
 tooltip {
     border-radius: 16px;
     border: 1px solid alpha(@glass_accent, 0.30);
@@ -120,5 +120,5 @@ tooltip {
 
 tooltip label {
     color: white;
-    text-shadow: none; /* it made the day's outline thicker */
+    text-shadow: none; /* engrossava o contorno do dia */
 }

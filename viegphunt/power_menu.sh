@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Log out, shut down etc. wlogout only takes margins, so the panel is centred
-# from the size of the focused monitor.
+# Menu de sair, desligar etc. O wlogout só aceita margens, então o painel é
+# centralizado a partir do tamanho do monitor em foco.
 . ~/.config/viegphunt/lang.sh
-pkill -x wlogout && exit # already open: close it
+pkill -x wlogout && exit # já aberto: fecha
 
 width=640 height=140
 read -r w h < <(hyprctl monitors -j | jq -r '.[] | select(.focused)

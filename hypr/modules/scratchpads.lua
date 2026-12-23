@@ -1,5 +1,5 @@
--- Windows that appear and disappear on top of the current workspace.
--- If the scratchpad is empty, the shortcut also opens the app.
+-- Janelas que aparecem e somem por cima do workspace atual.
+-- Se o scratchpad estiver vazio, o atalho também abre o app.
 local pads = {
     { name = "music",  key = "M",   cmd = "spotify-launcher",               class = "(?i)spotify" },
     { name = "chat",   key = "D",   cmd = "discord",                        class = "(?i)discord" },
@@ -19,8 +19,8 @@ for _, pad in ipairs(pads) do
     end)
 end
 
--- "Open" in the tray icon: the click was on the bar, not on the app, so Hyprland
--- does not let the app take focus and only marks the window as urgent.
+-- "Abrir" no ícone da bandeja: o clique foi na barra, não no app, então o
+-- Hyprland não deixa o app puxar o foco e só marca a janela como urgente.
 hl.on("window.urgent", function(win)
     if not win or not win.workspace or win.workspace.visible then return end
     for _, pad in ipairs(pads) do

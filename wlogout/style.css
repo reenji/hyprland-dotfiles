@@ -1,7 +1,7 @@
-/* Same glass as the bar and Alt+Tab. The blur comes from Hyprland
-   (hypr/modules/look.lua); the panel size, from viegphunt/power_menu.sh. */
+/* Mesmo vidro da barra e do Alt+Tab. O desfoque vem do Hyprland
+   (hypr/modules/look.lua); o tamanho do painel, de viegphunt/power_menu.sh. */
 @import "../colors/colors.css";
-@import "../../.cache/glass.css"; /* colour taken from the wallpaper */
+@import "../../.cache/glass.css"; /* cor tirada do wallpaper */
 
 * {
     font-family: "Inter", "Adwaita Sans", "Noto Sans", sans-serif;
@@ -13,7 +13,7 @@ window {
     background: alpha(black, 0.35);
 }
 
-/* The panel */
+/* O painel */
 grid {
     padding: 12px;
     border-radius: 44px;
@@ -26,7 +26,7 @@ grid {
 button {
     color: alpha(white, 0.85);
     text-shadow: 0 1px 3px alpha(black, 0.6);
-    min-width: 116px; /* all equal, whatever the text */
+    min-width: 116px; /* todas iguais, seja qual for o texto */
     padding: 0;
     outline-style: none;
     border: 1px solid transparent;
@@ -34,7 +34,7 @@ button {
     background-color: transparent;
     background-repeat: no-repeat;
     background-position: center 22px;
-    background-size: 40px 40px; /* same size as in the .svg files: no rescaling, stays sharp */
+    background-size: 40px 40px; /* igual ao tamanho nos .svg: sem reescalar, fica nítido */
     box-shadow: none;
     transition: background-color 140ms ease-out, border-color 140ms ease-out;
 }
@@ -43,8 +43,8 @@ button label {
     padding-bottom: 8px;
 }
 
-/* The first button starts with the focus. GTK only draws the outline after a
-   key press, so it does not look selected when the menu opens. */
+/* O primeiro botão já nasce com o foco. O GTK só desenha o outline depois de
+   uma tecla, então ele não parece selecionado ao abrir. */
 button:focus {
     outline: 2px solid alpha(@glass_accent, 0.80);
     outline-offset: -3px;

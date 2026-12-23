@@ -1,8 +1,8 @@
 {
-    // The mixer (viegphunt/volume_panel.py) changes the island's corner when it opens.
+    // O mixer (viegphunt/volume_panel.py) muda o canto da ilha ao abrir.
     "reload_style_on_change": true,
 
-    // Texts in the chosen language (viegphunt/start_bar.sh).
+    // Textos no idioma escolhido (viegphunt/start_bar.sh).
     "include": ["~/.cache/waybar-lang.json"],
 
     "modules-left": ["custom/power", "hyprland/workspaces"],
@@ -10,7 +10,7 @@
     "modules-right": ["tray", "network", "pulseaudio", "clock"],
 
     "custom/power": {
-        "format" : " ", // the penguin comes from style.css (tux.svg)
+        "format" : " ", // o pinguim vem do style.css (tux.svg)
         "tooltip": false,
         "on-click": "~/.config/viegphunt/power_menu.sh",
     },
@@ -23,7 +23,7 @@
         "cursor": true,
     },
 
-    // Click: minimizes the focused window; brings other windows to the front.
+    // Clique: minimiza a janela em foco; nas outras, traz para a frente.
     "wlr/taskbar": {
         "format": "{icon}",
         "icon-size": 26,
@@ -32,12 +32,12 @@
         "on-click": "minimize-raise",
         "on-click-middle": "close",
         "cursor": true,
-        "ignore-list": ["Spotify"], // only in the tray
+        "ignore-list": ["Spotify"], // fica só na bandeja
     },
 
     "tray": {
         "icon-size": 18,
-        "show-passive-items": true, // Spotify calls itself "passive"
+        "show-passive-items": true, // o Spotify se declara "passivo"
         "spacing": 10,
         "cursor": true,
     },
@@ -70,8 +70,8 @@
                 "months": "<b>{}</b>",
                 "weekdays": "<span alpha='60%'><b>{}</b></span>",
                 "days": "<b>{}</b>",
-                // Outline around the day: a Nerd Font square that takes no space (the negative
-                // spacings). Its colour is the one of .calendar-today in style.css.
+                // Contorno em volta do dia: um quadrado da Nerd Font que não ocupa espaço
+                // (os espaçamentos negativos). A cor é a de .calendar-today no style.css.
                 "today": "<span class='today' alpha='60%' font='JetBrainsMono Nerd Font' size='36000' weight='normal' rise='-8191' line_height='0.1' letter_spacing='-33057'>▢</span><span letter_spacing='-36574'> </span><b>{}</b>",
             }
         },

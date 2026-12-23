@@ -1,7 +1,7 @@
-/* Glass for pavucontrol (opened by viegphunt/mixer.sh), the same as the bar's
-   (waybar/style.css). Hyprland sets the blur strength (hypr/modules/look.lua). */
+/* Vidro do pavucontrol (aberto por viegphunt/mixer.sh), igual ao da barra
+   (waybar/style.css). A força do desfoque é a do Hyprland (hypr/modules/look.lua). */
 @import url("file:///usr/share/themes/adw-gtk3-dark/gtk-4.0/gtk-dark.css");
-@import url("../../../../../.cache/glass.css"); /* colour taken from the wallpaper */
+@import url("../../../../../.cache/glass.css"); /* cor tirada do wallpaper */
 
 :root {
     --accent-bg-color: @glass_accent;
@@ -15,7 +15,7 @@
 
 window.background {
     color: white;
-    backdrop-filter: blur(20px); /* without this, GTK 4 asks Hyprland not to blur */
+    backdrop-filter: blur(20px); /* sem isto, o GTK 4 pede ao Hyprland para não desfocar */
     background-image: linear-gradient(160deg, alpha(white, 0.16), alpha(white, 0.03) 45%, alpha(white, 0.07));
     background-color: alpha(@glass_tint, 0.60);
 }
@@ -35,7 +35,7 @@ separator {
     background-color: alpha(@glass_accent, 0.15);
 }
 
-/* Tabs, like the workspaces on the bar */
+/* Abas, como os workspaces da barra */
 notebook > header.top > tabs > tab {
     margin: 6px 2px;
     padding: 4px 12px;
@@ -55,7 +55,7 @@ notebook > header.top > tabs > tab:checked {
     box-shadow: inset 0 1px 0 alpha(white, 0.35);
 }
 
-/* Buttons and lists */
+/* Botões e listas */
 button {
     color: white;
     border-radius: 11px;
@@ -70,14 +70,14 @@ button:checked {
     background-color: alpha(@glass_accent, 0.30);
 }
 
-/* Volume and meters */
+/* Volume e medidores */
 scale > trough,
 progressbar > trough,
 levelbar > trough {
     background-color: alpha(white, 0.15);
 }
 
-/* Hyprland does not blur menus: almost opaque, so they stay readable. */
+/* O Hyprland não desfoca menus: ficam quase opacos para dar para ler. */
 popover > contents,
 tooltip {
     color: white;

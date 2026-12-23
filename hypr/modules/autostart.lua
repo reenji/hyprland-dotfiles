@@ -1,8 +1,8 @@
 hl.on("hyprland.start", function()
-    -- Password prompt for apps that ask for administrator rights.
+    -- Janela de senha para apps que pedem privilégio de administrador.
     hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
 
-    -- Notifications, bar, network and wallpaper.
+    -- Notificações, barra, rede e wallpaper.
     hl.exec_cmd("~/.config/viegphunt/start_notifications.sh")
     hl.exec_cmd("~/.config/viegphunt/start_bar.sh")
     hl.exec_cmd("~/.config/viegphunt/alttab.py")
@@ -12,7 +12,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("~/.config/viegphunt/set_wallpaper.sh --init")
 
-    -- Clipboard history.
+    -- Histórico de cópias.
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 

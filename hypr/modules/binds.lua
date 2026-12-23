@@ -1,6 +1,6 @@
--- Super+H shows the list (viegphunt/key_hints.sh).
--- Volume and media live in audio.lua; Super+M, D and Tab in scratchpads.lua;
--- Super+Z in minimize.lua; Alt+Tab in alttab.lua.
+-- Super+H mostra a lista (viegphunt/key_hints.sh).
+-- Volume e mídia ficam em audio.lua; Super+M, D e Tab em scratchpads.lua;
+-- Super+Z em minimize.lua; Alt+Tab em alttab.lua.
 local mod     = "SUPER"
 local scripts = "~/.config/viegphunt/"
 
@@ -9,19 +9,19 @@ local function run(keys, cmd)
 end
 
 -- Apps
--- Super alone opens the menu on release; combinations do not trigger it.
+-- Super sozinho abre o menu ao soltar a tecla; combinações não o acionam.
 hl.bind(mod .. " + SUPER_L", hl.dsp.exec_cmd(scripts .. "app_launcher.sh"), { release = true })
 run(mod .. " + Return", "kitty")
 run(mod .. " + E", "thunar")
 run(mod .. " + B", "firefox")
 run(mod .. " + H", scripts .. "key_hints.sh")
 
--- Screenshots
+-- Capturas
 run("Print", "hyprshot -m region -o ~/Pictures/Screenshots")
 run(mod .. " + Print", "hyprshot -m output -m active -o ~/Pictures/Screenshots")
 run(mod .. " + SHIFT + R", scripts .. "screen_record.sh")
 
--- Utilities
+-- Utilitários
 run(mod .. " + V", scripts .. "clipboard_launcher.sh")
 run(mod .. " + period", scripts .. "emoji_launcher.sh")
 run(mod .. " + N", "swaync-client -t -sw")
@@ -29,10 +29,10 @@ run(mod .. " + L", scripts .. "lock.sh")
 run(mod .. " + W", scripts .. "wallpaper_select.sh")
 run(mod .. " + SHIFT + W", scripts .. "wallpaper_random.sh")
 
--- Windows
+-- Janelas
 hl.bind(mod .. " + Q", hl.dsp.window.close())
--- window.kill() kills the process, and every window of the app with it. So it is
--- only used when the focused window is the only one of its process.
+-- window.kill() mata o processo, e com ele todas as janelas do app. Por isso
+-- só é usado quando a janela em foco é a única do processo.
 hl.bind(mod .. " + SHIFT + Q", function()
     local win = hl.get_active_window()
     if not win then return end
@@ -47,7 +47,7 @@ hl.bind(mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Focus, swapping and resizing, as in Krohnkite.
+-- Foco, troca de posição e tamanho, como no Krohnkite.
 local step  = 50
 local sizes = { left = { -step, 0 }, right = { step, 0 }, up = { 0, -step }, down = { 0, step } }
 for dir, size in pairs(sizes) do
@@ -63,15 +63,15 @@ hl.bind(mod .. " + R", hl.dsp.layout("orientationnext"))
 
 -- Workspaces
 for i = 1, 10 do
-    local key = i % 10 -- workspace 10 is on key 0
+    local key = i % 10 -- workspace 10 fica na tecla 0
     hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
     hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 hl.bind(mod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
--- Exit
+-- Sair
 hl.bind(mod .. " + SHIFT + M", hl.dsp.exit())
 
--- Discord: Page Down toggles the microphone (global shortcut via portal)
+-- Discord: Page Down ativa/desativa o microfone (atalho global via portal)
 hl.bind("Next", hl.dsp.global("discord:discord-toggle-mute"))

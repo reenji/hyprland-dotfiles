@@ -3,7 +3,7 @@
 
 pkill -x rofi
 
-# The entries in applications/ (the glass mixer) replace the system ones.
+# Os atalhos de applications/ (o mixer de vidro) valem no lugar dos do sistema.
 export XDG_DATA_DIRS="$HOME/.config/viegphunt:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 
 rofi "${rofi_lang[@]}" -show drun -display-drun "$(t "Open" "Abrir") "

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lists images, GIFs and videos in ~/Pictures/Wallpapers.
+# Lista imagens, GIFs e vídeos de ~/Pictures/Wallpapers.
 . ~/.config/viegphunt/lang.sh
 pkill -x rofi
 dir="$HOME/Pictures/Wallpapers"

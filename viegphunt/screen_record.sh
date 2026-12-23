@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Toggles recording of the focused monitor, with system audio.
+# Liga e desliga a gravação do monitor em foco, com o áudio do sistema.
 set -uo pipefail
 . ~/.config/viegphunt/lang.sh
 app=$(t "Recording" "Gravação")
@@ -7,7 +7,7 @@ dir="$HOME/Videos/Recordings"
 state="$XDG_RUNTIME_DIR/screen-record"
 
 if [ -f "$state" ] && read -r pid file < "$state" && [ "$(ps -o comm= -p "$pid")" = "gpu-screen-reco" ]; then
-    kill -INT "$pid" # SIGINT stops and saves the file
+    kill -INT "$pid" # SIGINT encerra salvando o arquivo
     rm -f "$state"
     notify-send -a "$app" "$(t "Recording saved" "Gravação salva")" "$file"
     exit
