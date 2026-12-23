@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tints the glass of the bar and Alt+Tab with the wallpaper's main colour.
+"""Tints the glass of the bar, Alt+Tab and the terminal with the wallpaper's main colour.
 Usage: glass_colors.py <wallpaper> | --show <wallpaper>... (only prints colours)"""
 import colorsys
 import os
@@ -61,6 +61,7 @@ if new != old:
     with open(CHOSEN, "w") as file:
         file.write(new)
     subprocess.run(["pkill", "-USR2", "-x", "waybar"])
+    subprocess.run(["pkill", "-USR1", "-x", "kitty"])  # rereads kitty.conf
     # SwayOSD only reads the colour on start; if turned off in the mixer, it stays off.
     if subprocess.run(["pkill", "-x", "swayosd-server"]).returncode == 0:
         subprocess.Popen([os.path.expanduser("~/.config/viegphunt/start_osd.sh")], start_new_session=True,

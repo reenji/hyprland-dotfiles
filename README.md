@@ -9,8 +9,8 @@ This repository contains all of my personal dotfiles
 **English** · [Português](https://github.com/reenji/hyprland-dotfiles/tree/portugues)
 
 My Hyprland setup (0.57, configured in Lua) on Arch Linux. The bar, the
-Alt+Tab switcher and the sound mixer are frosted glass, and take their colour
-from the wallpaper.
+Alt+Tab switcher, the terminal and the sound mixer are frosted glass, and take
+their colour from the wallpaper.
 
 ![The bar with four different wallpapers](docs/barra.png)
 
@@ -132,6 +132,7 @@ scroll, delete the last line of `hypr/modules/binds.lua`.
 | Full mixer style | `viegphunt/themes/Vidro/gtk-4.0/gtk-dark.css` |
 | Equalizer it comes with | `viegphunt/easyeffects/Vidro.json` (first run only; after that, in EasyEffects) |
 | On-screen volume style | `viegphunt/osd.css` |
+| Terminal glass and colours | `kitty/kitty.conf` |
 | Strength of the wallpaper colour | `viegphunt/glass_colors.py` |
 | Spotify theme | `viegphunt/spotify_theme.css`; colours in `viegphunt/spotify_theme.py` |
 
