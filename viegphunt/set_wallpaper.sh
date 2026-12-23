@@ -71,3 +71,6 @@ echo "$file" > "$current"
 
 # Vidro da barra e do Alt+Tab na cor do wallpaper.
 ~/.config/viegphunt/glass_colors.py "$file"
+
+# Tema do Spotify na mesma cor; aparece quando ele for reaberto.
+~/.config/viegphunt/spotify_theme.py "$still"

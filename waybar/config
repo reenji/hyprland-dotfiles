@@ -29,10 +29,12 @@
         "on-click": "minimize-raise",
         "on-click-middle": "close",
         "cursor": true,
+        "ignore-list": ["Spotify"], // fica só na bandeja
     },
 
     "tray": {
         "icon-size": 18,
+        "show-passive-items": true, // o Spotify se declara "passivo"
         "spacing": 10,
         "cursor": true,
     },

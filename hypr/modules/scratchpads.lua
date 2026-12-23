@@ -18,3 +18,15 @@ for _, pad in ipairs(pads) do
         hl.dispatch(hl.dsp.workspace.toggle_special(pad.name))
     end)
 end
+
+-- "Abrir" no ícone da bandeja: o clique foi na barra, não no app, então o
+-- Hyprland não deixa o app puxar o foco e só marca a janela como urgente.
+hl.on("window.urgent", function(win)
+    if not win or not win.workspace or win.workspace.visible then return end
+    for _, pad in ipairs(pads) do
+        if win.class:lower() == pad.class:gsub("^%(%?i%)", "") then
+            hl.dispatch(hl.dsp.focus({ window = win }))
+            return
+        end
+    end
+end)

@@ -22,6 +22,10 @@ Alt+Tab são de vidro fosco e mudam de cor sozinhos conforme o wallpaper.
 - **Alt+Tab** com ícones, da janela mais recente à mais antiga. Inclui as
   minimizadas e as dos scratchpads.
 - **Cor do wallpaper:** a cada troca, a cor principal da imagem tinge o vidro.
+- **Tema do Spotify** (opcional, com [Spicetify](https://spicetify.app)): o mesmo
+  vidro, com o wallpaper desfocado ao fundo. Para ligar, troque de wallpaper uma
+  vez e rode `spicetify config current_theme Vidro color_scheme Wallpaper` e
+  `spicetify backup apply`. Depois disso, a cor nova aparece ao reabrir o Spotify.
 - **Minimizar janelas**, que o Hyprland não tem: `Super+Z`, ou clique na barra.
 - **Scratchpads** para Spotify, Discord e btop.
 - **Wallpaper animado:** imagem, GIF ou vídeo.
@@ -121,6 +125,7 @@ tecla para rolar páginas, apague a última linha de `hypr/modules/binds.lua`.
 | Tela de bloqueio | `hypr/hyprlock.conf`; textos em `viegphunt/lock.sh` |
 | Visual do Alt+Tab | `CSS` em `viegphunt/alttab.py` |
 | Força da cor do wallpaper | `glass_colors.py` em `viegphunt/` |
+| Tema do Spotify | `spotify_theme.css` em `viegphunt/`; cores em `spotify_theme.py` |
 
 A pasta `kde/` é à parte: um visual de macOS para o Plasma, que o instalador não
 aplica.
