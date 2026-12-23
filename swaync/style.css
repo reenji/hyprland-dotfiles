@@ -26,7 +26,14 @@
 }
 
 .control-center {
-    padding: 6px;
+    padding: 0 6px;
+}
+
+/* swaync makes the content as tall as the whole panel: anything around it
+   (padding and border) would make it scroll and cut the top. */
+.control-center .widgets {
+    margin: -1px 0;
+    padding: 6px 0;
 }
 
 /* Notifications */
