@@ -66,8 +66,8 @@ configurações.
 
 Depois:
 
-1. Coloque imagens, GIFs ou vídeos em `~/Pictures/Wallpapers` (os meus não vêm
-   junto, por direitos autorais).
+1. Os meus wallpapers (`wallpapers/`, cerca de 325 MB) já são copiados para
+   `~/Pictures/Wallpapers`. Ponha lá também as suas imagens, GIFs ou vídeos.
 2. Ajuste `hypr/modules/monitors.lua`: está para um monitor 1920x1080 a 165 Hz
    na saída `DP-3`. Os outros usam a resolução preferida.
 3. Encerre a sessão e entre no Hyprland.
@@ -149,4 +149,5 @@ Baseado nos [dotfiles do ViegPhunt](https://github.com/ViegPhunt/Dotfiles)
 (licença MIT, em `licenses/`), convertidos para Lua. Cores do
 [Catppuccin Mocha](https://github.com/catppuccin/catppuccin). O pinguim Tux é de Larry
 Ewing (lewing@isc.tamu.edu) e do GIMP, vetorizado por Simon Budig e Garrett LeSage
-(avisos em `licenses/Tux.txt`).
+(avisos em `licenses/Tux.txt`). Os wallpapers não são meus: pertencem aos
+respectivos artistas.
