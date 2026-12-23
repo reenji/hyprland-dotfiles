@@ -1,0 +1,33 @@
+{
+    "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+    // logo.gif é criado pelo comando gif-terminal (viegphunt/gif_terminal.sh).
+    "logo": {
+        "type": "kitty-icat",
+        "source": "~/.config/fastfetch/logo.gif",
+        "width": 34,
+        "height": 16,
+        "padding": { "top": 1, "left": 1, "right": 3 }
+    },
+    "display": {
+        "separator": "  ",
+        "color": { "keys": "yellow", "title": "yellow" }
+    },
+    "modules": [
+        "break",
+        "title",
+        "separator",
+        { "type": "os", "key": "󰣇 Sistema" },
+        { "type": "kernel", "key": "󰌽 Kernel " },
+        { "type": "wm", "key": "󰖲 Janelas" },
+        { "type": "packages", "key": "󰏖 Pacotes", "format": "{all}" },
+        { "type": "uptime", "key": "󰅐 Ligado " },
+        "break",
+        { "type": "cpu", "key": "󰻠 CPU    " },
+        { "type": "gpu", "key": "󰢮 GPU    ", "format": "{name}" },
+        { "type": "memory", "key": "󰍛 RAM    " },
+        { "type": "disk", "key": "󰋊 Disco  ", "folders": "/" },
+        { "type": "display", "key": "󰍹 Monitor", "format": "{width}x{height} @ {refresh-rate} Hz" },
+        "break",
+        { "type": "colors", "symbol": "circle" }
+    ]
+}

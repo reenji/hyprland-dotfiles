@@ -25,6 +25,7 @@ Alt+Tab são de vidro fosco e mudam de cor sozinhos conforme o wallpaper.
 - **Minimizar janelas**, que o Hyprland não tem: `Super+Z`, ou clique na barra.
 - **Scratchpads** para Spotify, Discord e btop.
 - **Wallpaper animado:** imagem, GIF ou vídeo.
+- **Specs do PC no terminal** (fastfetch), ao lado de um GIF à sua escolha.
 - Menu de apps, histórico de cópias, emojis, gravação de tela, central de
   notificações, tela de bloqueio e menu de saída.
 
@@ -61,10 +62,25 @@ Depois:
 3. Encerre a sessão e entre no Hyprland.
 4. Escolha o wallpaper com `Super+W`.
 
+### GIF do terminal
+
+Coloque um GIF, vídeo ou imagem em `~/Videos/gif terminal` e rode `gif-terminal`
+com o nome dele:
+
+```bash
+gif-terminal            # lista o que tem na pasta
+gif-terminal gato       # usa gato.gif, gato.mp4, gato.png...
+gif-terminal gato 1.3   # o mesmo, 1,3x mais rápido
+```
+
+Ele converte o arquivo (os primeiros 20 segundos), que passa a aparecer em toda
+janela nova do kitty. Enquanto você não escolher um, aparece o logo do Arch.
+
 ### Para desfazer
 
 Apague os links de `~/.config` (`colors`, `hypr`, `rofi`, `swaync`, `viegphunt`,
-`waybar`, `wlogout` e `kitty/kitty.conf`) e mova de volta o que está no backup.
+`waybar`, `wlogout`, `kitty/kitty.conf` e `fastfetch`) e a linha do
+`fastfetch/shell.sh` no `~/.bashrc`, e mova de volta o que está no backup.
 
 ## Atalhos
 
@@ -100,6 +116,7 @@ tecla para rolar páginas, apague a última linha de `hypr/modules/binds.lua`.
 | Bordas, espaços, animações, desfoque | `hypr/modules/look.lua` |
 | Visual da barra | `waybar/style.css` |
 | O que aparece na barra | `waybar/config` |
+| Specs do PC no terminal | `fastfetch/config-pt.jsonc` |
 | Menu de desligar | `wlogout/style.css`; tamanho em `viegphunt/power_menu.sh` |
 | Tela de bloqueio | `hypr/hyprlock.conf`; textos em `viegphunt/lock.sh` |
 | Visual do Alt+Tab | `CSS` em `viegphunt/alttab.py` |
