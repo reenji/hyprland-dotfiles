@@ -88,8 +88,8 @@ Until you choose one, the Arch logo is shown.
 ### Undo
 
 Delete the links in `~/.config` (`colors`, `hypr`, `rofi`, `swaync`, `viegphunt`,
-`waybar`, `wlogout`, `kitty/kitty.conf` and `fastfetch`), the `fastfetch/shell.sh`
-line in `~/.bashrc`, and move your backup back.
+`waybar`, `wlogout`, `kitty/kitty.conf`, `fastfetch` and the `app-icons.conf` files
+of `pipewire`), the `fastfetch/shell.sh` line in `~/.bashrc`, and move your backup back.
 
 ## Shortcuts
 
