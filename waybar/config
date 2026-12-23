@@ -7,9 +7,9 @@
     "modules-right": ["tray", "network", "pulseaudio", "clock"],
 
     "custom/power": {
-        "format" : "⭘ ",
+        "format" : " ", // o pinguim vem do style.css (tux.svg)
         "tooltip": false,
-        "on-click": "wlogout -b 5",
+        "on-click": "~/.config/viegphunt/power_menu.sh",
     },
 
     "hyprland/workspaces": {

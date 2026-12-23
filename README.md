@@ -100,6 +100,8 @@ tecla para rolar páginas, apague a última linha de `hypr/modules/binds.lua`.
 | Bordas, espaços, animações, desfoque | `hypr/modules/look.lua` |
 | Visual da barra | `waybar/style.css` |
 | O que aparece na barra | `waybar/config` |
+| Menu de desligar | `wlogout/style.css`; tamanho em `viegphunt/power_menu.sh` |
+| Tela de bloqueio | `hypr/hyprlock.conf`; textos em `viegphunt/lock.sh` |
 | Visual do Alt+Tab | `CSS` em `viegphunt/alttab.py` |
 | Força da cor do wallpaper | `glass_colors.py` em `viegphunt/` |
 
@@ -110,4 +112,6 @@ aplica.
 
 Baseado nos [dotfiles do ViegPhunt](https://github.com/ViegPhunt/Dotfiles)
 (licença MIT, em `licenses/`), convertidos para Lua. Cores do
-[Catppuccin Mocha](https://github.com/catppuccin/catppuccin).
+[Catppuccin Mocha](https://github.com/catppuccin/catppuccin). O pinguim Tux é de Larry
+Ewing (lewing@isc.tamu.edu) e do GIMP, vetorizado por Simon Budig e Garrett LeSage
+(avisos em `licenses/Tux.txt`).

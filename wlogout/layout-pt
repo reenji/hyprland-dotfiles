@@ -1,0 +1,25 @@
+{
+    "label": "lock",
+    "action": "~/.config/viegphunt/lock.sh",
+    "text": "Bloquear"
+}
+{
+    "label": "suspend",
+    "action": "systemctl suspend",
+    "text": "Suspender"
+}
+{
+    "label": "shutdown",
+    "action": "systemctl poweroff",
+    "text": "Desligar"
+}
+{
+    "label": "reboot",
+    "action": "systemctl reboot",
+    "text": "Reiniciar"
+}
+{
+    "label": "logout",
+    "action": "hyprctl dispatch 'hl.dsp.exit()'",
+    "text": "Sair"
+}
