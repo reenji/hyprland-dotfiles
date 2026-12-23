@@ -61,10 +61,11 @@ hl.layer_rule({ match = { namespace = "volume-panel" }, blur = true, ignore_alph
 hl.layer_rule({ match = { namespace = "swayosd" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.3 })
 
--- Mixer completo, de vidro (viegphunt/mixer.sh), com os cantos das ilhas da barra.
+-- Terminal (kitty/kitty.conf) e mixer completo (viegphunt/mixer.sh), de vidro, com
+-- os cantos das ilhas da barra.
 hl.window_rule({
-    name     = "glass-mixer",
-    match    = { class = "^org.pulseaudio.pavucontrol$" },
+    name     = "glass-windows",
+    match    = { class = "^(kitty|org.pulseaudio.pavucontrol)$" },
     rounding = 16,
 })
 hl.window_rule({

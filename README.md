@@ -9,8 +9,8 @@ Este repositório contém todos os meus dotfiles pessoais
 [English](https://github.com/reenji/hyprland-dotfiles/tree/main) · **Português**
 
 Minha configuração do Hyprland (0.57, em Lua) no Arch Linux. A barra, o
-Alt+Tab e o mixer de som são de vidro fosco e mudam de cor sozinhos conforme o
-wallpaper.
+Alt+Tab, o terminal e o mixer de som são de vidro fosco e mudam de cor sozinhos
+conforme o wallpaper.
 
 ![A barra com quatro wallpapers diferentes](docs/barra.png)
 
@@ -135,6 +135,7 @@ tecla para rolar páginas, apague a última linha de `hypr/modules/binds.lua`.
 | Visual do mixer completo | `viegphunt/themes/Vidro/gtk-4.0/gtk-dark.css` |
 | Equalizador que vem pronto | `viegphunt/easyeffects/Vidro.json` (só na primeira vez; depois, no EasyEffects) |
 | Visual do volume na tela | `viegphunt/osd.css` |
+| Vidro e cores do terminal | `kitty/kitty.conf` |
 | Força da cor do wallpaper | `glass_colors.py` em `viegphunt/` |
 | Tema do Spotify | `spotify_theme.css` em `viegphunt/`; cores em `spotify_theme.py` |
 
