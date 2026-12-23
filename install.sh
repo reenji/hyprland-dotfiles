@@ -50,7 +50,7 @@ packages() {
         waybar swaync rofi rofi-emoji awww kitty fastfetch jq \
         python python-gobject gtk3 gtk-layer-shell \
         networkmanager network-manager-applet \
-        wireplumber pipewire-pulse libpulse pavucontrol playerctl \
+        wireplumber pipewire-pulse libpulse pavucontrol playerctl easyeffects lsp-plugins-lv2 swayosd \
         thunar tumbler gvfs btop firefox discord spotify-launcher \
         ttf-jetbrains-mono-nerd inter-font adw-gtk-theme \
         cliphist wl-clipboard gpu-screen-recorder ffmpeg libnotify mpv \

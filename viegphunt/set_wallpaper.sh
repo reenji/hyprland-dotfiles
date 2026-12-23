@@ -69,7 +69,7 @@ case "${file,,}" in
 esac
 echo "$file" > "$current"
 
-# Vidro da barra e do Alt+Tab na cor do wallpaper.
+# Vidro da barra, do Alt+Tab e do mixer na cor do wallpaper.
 ~/.config/viegphunt/glass_colors.py "$file"
 
 # Tema do Spotify na mesma cor; aparece quando ele for reaberto.

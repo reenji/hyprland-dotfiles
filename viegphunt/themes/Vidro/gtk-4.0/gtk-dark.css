@@ -1,0 +1,86 @@
+/* Vidro do pavucontrol (aberto por viegphunt/mixer.sh), igual ao da barra
+   (waybar/style.css). A força do desfoque é a do Hyprland (hypr/modules/look.lua). */
+@import url("file:///usr/share/themes/adw-gtk3-dark/gtk-4.0/gtk-dark.css");
+@import url("../../../../../.cache/glass.css"); /* cor tirada do wallpaper */
+
+:root {
+    --accent-bg-color: @glass_accent;
+    --accent-fg-color: @glass_tint;
+    --accent-color: @glass_accent;
+}
+
+* {
+    font-size: 13px;
+}
+
+window.background {
+    color: white;
+    backdrop-filter: blur(20px); /* sem isto, o GTK 4 pede ao Hyprland para não desfocar */
+    background-image: linear-gradient(160deg, alpha(white, 0.16), alpha(white, 0.03) 45%, alpha(white, 0.07));
+    background-color: alpha(@glass_tint, 0.60);
+}
+
+notebook,
+notebook > stack:not(:only-child),
+notebook > header {
+    background: transparent;
+    border-color: alpha(@glass_accent, 0.20);
+}
+
+label {
+    text-shadow: 0 1px 3px alpha(black, 0.6);
+}
+
+separator {
+    background-color: alpha(@glass_accent, 0.15);
+}
+
+/* Abas, como os workspaces da barra */
+notebook > header.top > tabs > tab {
+    margin: 6px 2px;
+    padding: 4px 12px;
+    color: white;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    box-shadow: none;
+}
+
+notebook > header.top > tabs > tab:hover {
+    background-color: alpha(@glass_accent, 0.18);
+}
+
+notebook > header.top > tabs > tab:checked {
+    border-color: alpha(@glass_accent, 0.30);
+    background-image: linear-gradient(160deg, alpha(@glass_accent, 0.45), alpha(@glass_accent, 0.16));
+    box-shadow: inset 0 1px 0 alpha(white, 0.35);
+}
+
+/* Botões e listas */
+button {
+    color: white;
+    border-radius: 11px;
+    background-color: alpha(@glass_accent, 0.10);
+}
+
+button:hover {
+    background-color: alpha(@glass_accent, 0.18);
+}
+
+button:checked {
+    background-color: alpha(@glass_accent, 0.30);
+}
+
+/* Volume e medidores */
+scale > trough,
+progressbar > trough,
+levelbar > trough {
+    background-color: alpha(white, 0.15);
+}
+
+/* O Hyprland não desfoca menus: ficam quase opacos para dar para ler. */
+popover > contents,
+tooltip {
+    color: white;
+    border: 1px solid alpha(@glass_accent, 0.30);
+    background-color: alpha(@glass_tint, 0.95);
+}

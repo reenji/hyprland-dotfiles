@@ -8,8 +8,9 @@ Este repositório contém todos os meus dotfiles pessoais
 
 [English](https://github.com/reenji/hyprland-dotfiles/tree/main) · **Português**
 
-Minha configuração do Hyprland (0.57, em Lua) no Arch Linux. A barra e o
-Alt+Tab são de vidro fosco e mudam de cor sozinhos conforme o wallpaper.
+Minha configuração do Hyprland (0.57, em Lua) no Arch Linux. A barra, o
+Alt+Tab e o mixer de som são de vidro fosco e mudam de cor sozinhos conforme o
+wallpaper.
 
 ![A barra com quatro wallpapers diferentes](docs/barra.png)
 
@@ -21,6 +22,12 @@ Alt+Tab são de vidro fosco e mudam de cor sozinhos conforme o wallpaper.
   dock, e bandeja, rede, volume e relógio.
 - **Alt+Tab** com ícones, da janela mais recente à mais antiga. Inclui as
   minimizadas e as dos scratchpads.
+- **Mixer de volume por app**, que desce da barra ao clicar no volume: volume de
+  cada app com o ícone, saída de som e as chaves do
+  [EasyEffects](https://github.com/wwmm/easyeffects) (equalizador) e do
+  [SwayOSD](https://github.com/ErikReider/SwayOSD) (volume na tela). Os dois já
+  vêm ligados, com um equalizador leve pronto (predefinição `Vidro`). O mixer
+  completo (pavucontrol) fica em `Super+A`.
 - **Cor do wallpaper:** a cada troca, a cor principal da imagem tinge o vidro.
 - **Tema do Spotify** (opcional, com [Spicetify](https://spicetify.app)): o mesmo
   vidro, com o wallpaper desfocado ao fundo. Para ligar, troque de wallpaper uma
@@ -124,6 +131,10 @@ tecla para rolar páginas, apague a última linha de `hypr/modules/binds.lua`.
 | Menu de desligar | `wlogout/style.css`; tamanho em `viegphunt/power_menu.sh` |
 | Tela de bloqueio | `hypr/hyprlock.conf`; textos em `viegphunt/lock.sh` |
 | Visual do Alt+Tab | `CSS` em `viegphunt/alttab.py` |
+| Mixer que desce da barra | `viegphunt/volume_panel.py` (visual em `CSS`) |
+| Visual do mixer completo | `viegphunt/themes/Vidro/gtk-4.0/gtk-dark.css` |
+| Equalizador que vem pronto | `viegphunt/easyeffects/Vidro.json` (só na primeira vez; depois, no EasyEffects) |
+| Visual do volume na tela | `viegphunt/osd.css` |
 | Força da cor do wallpaper | `glass_colors.py` em `viegphunt/` |
 | Tema do Spotify | `spotify_theme.css` em `viegphunt/`; cores em `spotify_theme.py` |
 
