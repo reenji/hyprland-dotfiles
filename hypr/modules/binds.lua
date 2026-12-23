@@ -57,7 +57,8 @@ for dir, size in pairs(sizes) do
 end
 hl.bind(mod .. " + J", hl.dsp.focus({ direction = "down" }))
 hl.bind(mod .. " + K", hl.dsp.focus({ direction = "up" }))
-hl.bind(mod .. " + SHIFT + Return", hl.dsp.layout("swapwithmaster master"))
+hl.bind(mod .. " + SHIFT + Return", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind(mod .. " + CTRL + Return", hl.dsp.layout("swapwithmaster master"))
 hl.bind(mod .. " + R", hl.dsp.layout("orientationnext"))
 
 -- Workspaces

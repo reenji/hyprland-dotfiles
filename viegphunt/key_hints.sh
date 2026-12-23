@@ -22,7 +22,8 @@ Super + setas           Mudar o foco
 Super + J / K           Foco para baixo / para cima
 Super + Shift + setas   Trocar a janela de lugar
 Super + Ctrl + setas    Redimensionar a janela
-Super + Shift + Enter   Tornar a janela principal
+Super + Shift + Enter   Maximizar a janela em foco (liga e desliga)
+Super + Ctrl + Enter    Tornar a janela principal
 Super + R               Girar o layout
 Super + 1 a 0           Ir para o workspace
 Super + Shift + 1 a 0   Mover a janela para o workspace
