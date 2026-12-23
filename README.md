@@ -64,8 +64,8 @@ configuration.
 
 Then:
 
-1. Put images, GIFs or videos in `~/Pictures/Wallpapers` (mine are not included,
-   for copyright reasons).
+1. My wallpapers (`wallpapers/`, about 325 MB) are already copied to
+   `~/Pictures/Wallpapers`. Add your own images, GIFs or videos there.
 2. Adjust `hypr/modules/monitors.lua`: it is set for a 1920x1080 165 Hz monitor on
    `DP-3`. Other outputs use their preferred mode.
 3. Log out and log in to Hyprland.
@@ -145,4 +145,5 @@ Based on [ViegPhunt's dotfiles](https://github.com/ViegPhunt/Dotfiles) (MIT
 license, in `licenses/`), converted to Lua. Colours from
 [Catppuccin Mocha](https://github.com/catppuccin/catppuccin). The Tux penguin is by
 Larry Ewing (lewing@isc.tamu.edu) and The GIMP, vectorized by Simon Budig and
-Garrett LeSage (notices in `licenses/Tux.txt`).
+Garrett LeSage (notices in `licenses/Tux.txt`). The wallpapers are not mine: they
+belong to their respective artists.
