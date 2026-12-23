@@ -1,42 +1,74 @@
 #!/usr/bin/env bash
-# Instala os apps do visual do ViegPhunt e remove o Caelestia.
+# Instala os pacotes (Arch Linux) e liga as configurações em ~/.config.
+# Uso: ./install.sh          pacotes e configurações
+#      ./install.sh --links  só as configurações, sem instalar nada
 # Rode como usuário normal: só os comandos com sudo alteram o sistema.
 set -euo pipefail
 [ "$EUID" -ne 0 ] || { echo "Não rode com sudo."; exit 1; }
+here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 
-# sudo: atualiza o sistema e instala os pacotes oficiais.
-sudo pacman -Syu --needed \
-    waybar swaync rofi rofi-emoji awww hyprlock hyprshot jq \
-    thunar tumbler gvfs btop discord spotify-launcher \
-    ttf-jetbrains-mono-nerd inter-font adw-gtk-theme \
-    cliphist wl-clipboard gpu-screen-recorder ffmpeg libnotify mpv
+packages() {
+    command -v pacman >/dev/null || { echo "Este instalador é só para Arch Linux e derivados."; exit 1; }
 
-# sudo: marca como "instalados por você" os que vieram com o Caelestia e
-# continuam em uso, para a remoção abaixo não levá-los junto.
-sudo pacman -D --asexplicit cliphist wl-clipboard gpu-screen-recorder ffmpeg libnotify
+    # sudo: atualiza o sistema e instala os pacotes oficiais.
+    sudo pacman -Syu --needed \
+        hyprland hyprlock hyprshot xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
+        polkit-kde-agent plasma-integration \
+        waybar swaync rofi rofi-emoji awww kitty jq \
+        python python-gobject gtk3 gtk-layer-shell \
+        networkmanager network-manager-applet \
+        wireplumber pipewire-pulse libpulse pavucontrol playerctl \
+        thunar tumbler gvfs btop firefox discord spotify-launcher \
+        ttf-jetbrains-mono-nerd inter-font adw-gtk-theme \
+        cliphist wl-clipboard gpu-screen-recorder ffmpeg libnotify mpv \
+        git base-devel
 
-# AUR, nas revisões lidas em 2026-12-22. O makepkg usa sudo só para instalar.
-build=~/.cache/viegphunt-build
-mkdir -p "$build"
-gpg --list-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F &>/dev/null ||
-    gpg --keyserver hkps://keys.openpgp.org --recv-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F # assinatura do wlogout
-while read -r name rev; do
-    if pacman -Q "$name" &>/dev/null; then continue; fi
-    [ -d "$build/$name/.git" ] || git clone "https://aur.archlinux.org/$name.git" "$build/$name"
-    git -C "$build/$name" checkout -q "$rev"
-    (cd "$build/$name" && makepkg -si --needed < /dev/tty)
-done <<'P'
+    # AUR, nas revisões lidas em 2026-12-22. O makepkg usa sudo só para instalar.
+    local build=~/.cache/viegphunt-build name rev
+    mkdir -p "$build"
+    gpg --list-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F &>/dev/null ||
+        gpg --keyserver hkps://keys.openpgp.org --recv-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F # assinatura do wlogout
+    while read -r name rev; do
+        if pacman -Q "$name" &>/dev/null; then continue; fi
+        [ -d "$build/$name/.git" ] || git clone "https://aur.archlinux.org/$name.git" "$build/$name"
+        git -C "$build/$name" checkout -q "$rev"
+        (cd "$build/$name" && makepkg -si --needed < /dev/tty)
+    done <<'P'
 wlogout 9904ef2a49026b70e5288965423ee503c95f09cd
 apple_cursor 8990f4e4677df6147dc0872a85b586a5adc686d8
 whitesur-icon-theme 96a14475f7e05f7e0315b416c7faf03b5f2b5c60
 mpvpaper 722e4f19d16466d5e96650bc14294bbebe00c822
 P
-rm -rf "$build"
+    rm -rf "$build"
+}
 
-# sudo: remove o Caelestia e o que só ele usava. O pacman mostra a lista e
-# pede confirmação.
-mapfile -t old < <(pacman -Qq caelestia-shell caelestia-cli quickshell-git \
-    qt6-m3shapes-git libcava python-materialyoucolor ttf-rubik-vf caelestia-shell-debug libcava-debug \
-    python-materialyoucolor-debug qt6-m3shapes-git-debug 2>/dev/null || true)
-[ ${#old[@]} -eq 0 ] || sudo pacman -Rs "${old[@]}"
-echo "Pronto. Saia do KDE e entre no Hyprland."
+# Liga ~/.config/<item> a este repositório. O que já existia vai para o backup.
+backup="$HOME/.config/backup-dotfiles-$(date +%Y%m%d-%H%M%S)"
+link() {
+    local source="$here/$1" target="$HOME/.config/$1"
+    [ "$(readlink -f "$target")" = "$source" ] && return
+    if [ -e "$target" ] || [ -L "$target" ]; then
+        mkdir -p "$(dirname "$backup/$1")"
+        mv "$target" "$backup/$1"
+        echo "Backup: $backup/$1"
+    fi
+    mkdir -p "$(dirname "$target")"
+    ln -s "$source" "$target"
+    echo "Ligado: $target"
+}
+
+case "${1:-}" in
+    --links) ;;
+    "") packages ;;
+    *) sed -n '2,5s/^# //p' "$0"; exit 1 ;;
+esac
+
+for item in colors hypr rofi swaync viegphunt waybar wlogout kitty/kitty.conf; do
+    link "$item"
+done
+mkdir -p ~/Pictures/Wallpapers ~/Pictures/Screenshots ~/.cache
+touch ~/.cache/glass.css
+
+echo
+echo "Pronto. Coloque imagens, GIFs ou vídeos em ~/Pictures/Wallpapers, ajuste"
+echo "hypr/modules/monitors.lua ao seu monitor e entre na sessão Hyprland."
