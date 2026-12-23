@@ -19,4 +19,9 @@
     selected-urgent-background: @urgent-background;
     selected-active-background: @active-background;
     bordercolor: @select;
+
+    /* Vidro (com a transparência no fim). Padrão; viegphunt/lang.sh passa a cor
+       do wallpaper, de ~/.cache/glass.css. */
+    glass-tint: #1e1e2e99;
+    glass-accent: #ffffff4d;
 }

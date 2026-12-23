@@ -59,6 +59,7 @@ hl.layer_rule({ match = { namespace = "swaync-(control-center|notification-windo
 -- O painel desce da barra sozinho; a animação do Hyprland moveria a tela toda.
 hl.layer_rule({ match = { namespace = "volume-panel" }, blur = true, ignore_alpha = 0.3, no_anim = true })
 hl.layer_rule({ match = { namespace = "swayosd" }, blur = true, ignore_alpha = 0.3 })
+hl.layer_rule({ match = { namespace = "rofi" }, blur = true, ignore_alpha = 0.3 })
 
 -- Mixer completo, de vidro (viegphunt/mixer.sh), com os cantos das ilhas da barra.
 hl.window_rule({
