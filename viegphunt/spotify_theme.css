@@ -56,13 +56,22 @@ body {
    numa atualização; aí é só o corte que volta. */
 .h1AjDPMDbQn9UTUl6owY,
 .FBhDTxAzWggCUgjJluMU,
-.main-entityHeader-backgroundColor {
+.main-entityHeader-backgroundColor,
+.main-entityHeader-container > [style*="--background-base-min-contrast"]:empty,
+.before-scroll-node > [style^="background-color"]:empty {
     opacity: 0.55;
     -webkit-mask-image: linear-gradient(black, transparent);
     mask-image: linear-gradient(black, transparent);
 }
 
-.main-actionBarBackground-background { display: none; }
+/* Foto do artista: também some no vidro */
+.before-scroll-node [style*="background-image"]:empty {
+    -webkit-mask-image: linear-gradient(black 55%, transparent);
+    mask-image: linear-gradient(black 55%, transparent);
+}
+
+.main-actionBarBackground-background,
+.Root__main-view [style*="--background-base"][style*="--background-highlight"]:empty { display: none; }
 
 /* Cabeçalho das músicas, que cobre a lista ao rolar */
 .main-trackList-trackListHeaderStuck.main-trackList-trackListHeader,
