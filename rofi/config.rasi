@@ -1,4 +1,7 @@
 configuration {
+    /* Um clique escolhe o item (o padrão do rofi é clique duplo) */
+    me-select-entry: "";
+    me-accept-entry: "MousePrimary";
     scroll-method: 1;
     scrollbar: true;
     show-icons: true;
