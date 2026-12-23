@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# Hyprland: vidro na cor do wallpaper
+Este repositório contém todos os meus dotfiles pessoais
 
 [English](https://github.com/reenji/hyprland-dotfiles/tree/main) · **Português**
 
