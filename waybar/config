@@ -1,5 +1,5 @@
 {
-    "modules-left": ["custom/power", "hyprland/workspaces"],
+    "modules-left": ["custom/power", "hyprland/workspaces", "wlr/taskbar"],
     // "modules-center": [],
     "modules-right": ["tray", "network", "pulseaudio", "clock"],
 
@@ -14,6 +14,17 @@
         "all-outputs": true,
         "warp-on-scroll": false,
         "format": "{name}",
+        "cursor": true,
+    },
+
+    // Clique: minimiza a janela em foco; nas outras, traz para a frente.
+    "wlr/taskbar": {
+        "format": "{icon}",
+        "icon-size": 20,
+        "icon-theme": "WhiteSur-dark",
+        "tooltip-format": "{title}",
+        "on-click": "minimize-raise",
+        "on-click-middle": "close",
         "cursor": true,
     },
 
