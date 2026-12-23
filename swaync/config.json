@@ -36,6 +36,9 @@
         "notifications"
     ],
     "widget-config": {
+        "mpris": {
+            "blacklist": ["^org\\.mpris\\.MediaPlayer2\\.(?!spotify)"]
+        },
         "volume": {
             "label": " 󰕾 ",
             "expand-button-label": " ",

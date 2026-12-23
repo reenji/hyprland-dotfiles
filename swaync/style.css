@@ -26,7 +26,14 @@
 }
 
 .control-center {
-    padding: 6px;
+    padding: 0 6px;
+}
+
+/* O swaync dá ao conteúdo a altura do painel inteiro: o que sobrasse em volta
+   (margem e borda) faria ele rolar e cortar o topo. */
+.control-center .widgets {
+    margin: -1px 0;
+    padding: 6px 0;
 }
 
 /* Notificações */
