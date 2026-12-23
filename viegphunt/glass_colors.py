@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tinge o vidro da barra, do Alt+Tab, do terminal e a borda em foco com a cor principal do wallpaper.
+"""Tinge o vidro da barra, das notificações, do Alt+Tab, do terminal e a borda em foco com a cor principal do wallpaper.
 Uso: glass_colors.py <wallpaper> | --show <wallpaper>... (só mostra as cores)"""
 import colorsys
 import os
@@ -61,6 +61,9 @@ if new != old:
     with open(CHOSEN, "w") as file:
         file.write(new)
     subprocess.run(["pkill", "-USR2", "-x", "waybar"])
+    # Só com o swaync aberto: o cliente ficaria esperando por ele.
+    if subprocess.run(["pgrep", "-x", "swaync"], stdout=subprocess.DEVNULL).returncode == 0:
+        subprocess.run(["swaync-client", "-rs", "-sw"], stdout=subprocess.DEVNULL)
     subprocess.run(["pkill", "-USR1", "-x", "kitty"])  # relê o kitty.conf
     subprocess.run(["hyprctl", "eval", "glass_border()"], stdout=subprocess.DEVNULL)  # hypr/modules/look.lua
     # O SwayOSD só lê a cor ao abrir; desligado no mixer, continua desligado.

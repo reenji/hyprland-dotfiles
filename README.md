@@ -90,8 +90,9 @@ janela nova do kitty. Enquanto você não escolher um, aparece o logo do Arch.
 ### Para desfazer
 
 Apague os links de `~/.config` (`colors`, `hypr`, `rofi`, `swaync`, `viegphunt`,
-`waybar`, `wlogout`, `kitty/kitty.conf` e `fastfetch`) e a linha do
-`fastfetch/shell.sh` no `~/.bashrc`, e mova de volta o que está no backup.
+`waybar`, `wlogout`, `kitty/kitty.conf`, `fastfetch` e os `app-icons.conf` de
+`pipewire`) e a linha do `fastfetch/shell.sh` no `~/.bashrc`, e mova de volta o
+que está no backup.
 
 ## Atalhos
 

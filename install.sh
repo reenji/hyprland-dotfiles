@@ -99,7 +99,8 @@ link() {
 
 [ "$install" = no ] || packages
 
-for item in colors hypr rofi swaync viegphunt waybar wlogout kitty/kitty.conf fastfetch/shell.sh; do
+for item in colors hypr rofi swaync viegphunt waybar wlogout kitty/kitty.conf fastfetch/shell.sh \
+    pipewire/pipewire-pulse.conf.d/app-icons.conf pipewire/client.conf.d/app-icons.conf; do
     link "$item"
 done
 link "fastfetch/config-$lang.jsonc" fastfetch/config.jsonc

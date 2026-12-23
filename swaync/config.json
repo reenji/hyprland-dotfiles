@@ -6,14 +6,14 @@
     "layer": "overlay",
     "control-center-layer": "top",
     "layer-shell": true,
-    "control-center-width": 400,
-    "control-center-height": 850,
+    "control-center-width": 340,
+    "control-center-height": 600,
     "control-center-margin-top": 10,
     "control-center-margin-bottom": 10,
     "control-center-margin-right": 10,
     "control-center-margin-left": 0,
-    "notification-window-width": 380,
-    "notification-icon-size": 50,
+    "notification-window-width": 340,
+    "notification-icon-size": 40,
     "notification-body-image-height": 200,
     "notification-body-image-width": 200,
     "timeout": 8,
@@ -37,7 +37,7 @@
     ],
     "widget-config": {
         "mpris": {
-            "image-size": 50,
+            "image-size": 40,
             "image-radius": 0
         },
         "volume": {
