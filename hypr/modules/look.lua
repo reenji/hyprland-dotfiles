@@ -7,7 +7,6 @@ hl.config({
         resize_on_border = true,
         layout           = "master",
         col = {
-            active_border   = "rgba(cdd6f4aa)",
             inactive_border = "rgba(595959aa)",
         },
     },
@@ -39,6 +38,16 @@ hl.config({
         disable_splash_rendering = true,
     },
 })
+
+-- Borda da janela em foco na cor do wallpaper. Global: viegphunt/glass_colors.py
+-- a chama de novo a cada troca.
+function glass_border()
+    local file = io.open(os.getenv("HOME") .. "/.cache/glass.css")
+    local accent = file and file:read("a"):match("glass_accent #(%x+)") or "cdd6f4"
+    if file then file:close() end
+    hl.config({ general = { col = { active_border = "rgba(" .. accent .. "aa)" } } })
+end
+glass_border()
 
 hl.curve("ease",     { type = "bezier", points = { { 0.25, 0.1 },  { 0.25, 1 } } })
 hl.curve("overshot", { type = "bezier", points = { { 0.13, 0.99 }, { 0.29, 1.05 } } })
