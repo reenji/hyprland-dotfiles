@@ -53,6 +53,14 @@ window#waybar {
     padding: 0 10px;
 }
 
+#custom-power {
+    min-width: 20px;
+    background-image: url("tux.svg");
+    background-size: 18px 20px; /* same size as in tux.svg: no rescaling, stays sharp */
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
 #workspaces button {
     padding: 0 8px;
 }

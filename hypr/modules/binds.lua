@@ -25,7 +25,7 @@ run(mod .. " + SHIFT + R", scripts .. "screen_record.sh")
 run(mod .. " + V", scripts .. "clipboard_launcher.sh")
 run(mod .. " + period", scripts .. "emoji_launcher.sh")
 run(mod .. " + N", "swaync-client -t -sw")
-run(mod .. " + L", "hyprlock")
+run(mod .. " + L", scripts .. "lock.sh")
 run(mod .. " + W", scripts .. "wallpaper_select.sh")
 run(mod .. " + SHIFT + W", scripts .. "wallpaper_random.sh")
 

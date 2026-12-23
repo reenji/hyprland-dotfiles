@@ -97,6 +97,8 @@ scroll, delete the last line of `hypr/modules/binds.lua`.
 | Borders, gaps, animations, blur | `hypr/modules/look.lua` |
 | Bar style | `waybar/style.css` |
 | Bar contents | `waybar/config` |
+| Power menu | `wlogout/style.css`; size in `viegphunt/power_menu.sh` |
+| Lock screen | `hypr/hyprlock.conf`; texts in `viegphunt/lock.sh` |
 | Alt+Tab style | `CSS` in `viegphunt/alttab.py` |
 | Strength of the wallpaper colour | `viegphunt/glass_colors.py` |
 
@@ -107,4 +109,6 @@ look for Plasma that the installer does not apply.
 
 Based on [ViegPhunt's dotfiles](https://github.com/ViegPhunt/Dotfiles) (MIT
 license, in `licenses/`), converted to Lua. Colours from
-[Catppuccin Mocha](https://github.com/catppuccin/catppuccin).
+[Catppuccin Mocha](https://github.com/catppuccin/catppuccin). The Tux penguin is by
+Larry Ewing (lewing@isc.tamu.edu) and The GIMP, vectorized by Simon Budig and
+Garrett LeSage (notices in `licenses/Tux.txt`).
