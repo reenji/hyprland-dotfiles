@@ -19,4 +19,9 @@
     selected-urgent-background: @urgent-background;
     selected-active-background: @active-background;
     bordercolor: @select;
+
+    /* Glass (transparency at the end). Defaults; viegphunt/lang.sh passes the
+       wallpaper color, from ~/.cache/glass.css. */
+    glass-tint: #1e1e2e99;
+    glass-accent: #ffffff4d;
 }

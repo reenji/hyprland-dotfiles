@@ -14,15 +14,20 @@ configuration {
 
 @import "~/.config/colors/colors.rasi"
 
+/* Same glass as the bar and Alt+Tab. The blur comes from Hyprland
+   (hypr/modules/look.lua). */
 * {
     font: "JetbrainsMono Nerd Font 15";
+    background-color: transparent;
+    text-color:       white;
 }
 
 #window {
-    background-color: @background;
-    border:           3;
-    border-radius:    6;
-    border-color:     @bordercolor;
+    background-color: @glass-tint;
+    background-image: linear-gradient(to bottom, #ffffff29, #ffffff08, #ffffff12);
+    border:           1px;
+    border-radius:    16px;
+    border-color:     @glass-accent;
     padding:          15;
     width:            600px;
 }
@@ -39,21 +44,17 @@ configuration {
     border-radius: 8px;
     padding:       3px;
 }
-#element.normal.normal {
-    background-color: @background;
-    text-color:       @foreground;
-}
-#element.alternate.normal {
-    background-color: @background;
-    text-color:       @foreground;
+element.normal.normal, element.alternate.normal {
+    background-color: transparent;
+    text-color:       white;
 }
 #element.selected.normal {
-    background-color: @selected-background;
-    text-color:       @foreground;
+    background-color: @glass-accent;
+    text-color:       white;
 }
 element-text, element-icon {
     size:             45px;
-    background-color: inherit;
+    background-color: transparent;
     text-color:       inherit;
 }
 
@@ -62,28 +63,29 @@ element-text, element-icon {
     border:       0;
     handle-width: 8px ;
     padding:      0;
-    handle-color: @select;
+    handle-color: @glass-accent;
 }
 
 #inputbar {
     children:   [ prompt, textbox-prompt-colon, entry ];
     spacing:       0;
     padding:       15px;
-    border:        3px;
-    border-radius: 6px;
-    border-color:  @bordercolor;
+    border:        1px;
+    border-radius: 11px;
+    border-color:  @glass-accent;
 }
 #prompt {
     spacing:    0;
-    text-color: @foreground;
+    text-color: white;
 }
 #textbox-prompt-colon {
     expand:     false;
     str:        ">";
     margin:     0px 0.3em 0em 0em ;
-    text-color: @foreground;
+    text-color: white;
 }
 #entry {
     spacing:    0;
-    text-color: @foreground;
+    text-color: white;
+    placeholder-color: #ffffffa6;
 }
