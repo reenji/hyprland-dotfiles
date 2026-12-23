@@ -14,6 +14,7 @@ Super + Tab             Monitor do sistema (btop)
 Print                   Captura de uma área
 Super + Print           Captura da tela inteira
 Super + Shift + R       Iniciar ou parar a gravação
+Alt + Tab               Alternar entre janelas (Shift volta, Esc cancela)
 Super + Z               Minimizar a janela
 Super + Shift + Z       Restaurar a última minimizada
 Super + F               Janela flutuante

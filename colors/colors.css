@@ -10,3 +10,8 @@
 @define-color green      #a6e3a1;
 @define-color blue       #89b4fa;
 @define-color gray       #45475a;
+
+/* Vidro da barra e do Alt+Tab. Padrão; viegphunt/glass_colors.py gera a versão
+   com a cor do wallpaper em ~/.cache/glass.css. */
+@define-color glass_tint   #1e1e2e;
+@define-color glass_accent #ffffff;

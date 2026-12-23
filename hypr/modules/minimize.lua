@@ -57,3 +57,5 @@ hl.bind("SUPER + SHIFT + Z", function()
         end
     end
 end)
+
+return { restore = restore, is_minimized = is_minimized }

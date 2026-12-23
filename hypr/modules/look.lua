@@ -52,7 +52,9 @@ hl.animation({ leaf = "border",      enabled = true, speed = 2, bezier = "ease" 
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "overshot", style = "slide" })
 
 -- Vidro fosco na barra, no menu de saída e nas notificações.
-hl.layer_rule({ match = { namespace = "waybar|logout_dialog" }, blur = true })
+hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true })
+-- ignore_alpha: só as ilhas da barra são desfocadas, não o vão entre elas.
+hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ match = { namespace = "swaync-(control-center|notification-window)" }, blur = true, ignore_alpha = 0.5 })
 
 hl.window_rule({

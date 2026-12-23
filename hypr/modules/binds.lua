@@ -1,6 +1,6 @@
 -- Super+H mostra a lista (viegphunt/key_hints.sh).
 -- Volume e mídia ficam em audio.lua; Super+M, D e Tab em scratchpads.lua;
--- Super+Z em minimize.lua.
+-- Super+Z em minimize.lua; Alt+Tab em alttab.lua.
 local mod     = "SUPER"
 local scripts = "~/.config/viegphunt/"
 

@@ -4,7 +4,9 @@ hl.on("hyprland.start", function()
 
     -- Notificações, barra, rede e wallpaper.
     hl.exec_cmd("swaync")
-    hl.exec_cmd("waybar")
+    -- O estilo da barra importa este arquivo e ela não abre se ele faltar.
+    hl.exec_cmd("touch ~/.cache/glass.css; exec waybar")
+    hl.exec_cmd("~/.config/viegphunt/alttab.py")
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("~/.config/viegphunt/set_wallpaper.sh --init")

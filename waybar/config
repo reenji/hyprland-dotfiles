@@ -1,6 +1,6 @@
 {
-    "modules-left": ["custom/power", "hyprland/workspaces", "wlr/taskbar"],
-    // "modules-center": [],
+    "modules-left": ["custom/power", "hyprland/workspaces"],
+    "modules-center": ["wlr/taskbar"],
     "modules-right": ["tray", "network", "pulseaudio", "clock"],
 
     "custom/power": {
@@ -20,7 +20,7 @@
     // Clique: minimiza a janela em foco; nas outras, traz para a frente.
     "wlr/taskbar": {
         "format": "{icon}",
-        "icon-size": 20,
+        "icon-size": 26,
         "icon-theme": "WhiteSur-dark",
         "tooltip-format": "{title}",
         "on-click": "minimize-raise",
@@ -29,24 +29,24 @@
     },
 
     "tray": {
-        "icon-size": 20,
+        "icon-size": 18,
         "spacing": 10,
         "cursor": true,
     },
 
     "network": {
-        "format-wifi": "  {essid}",
-        "format-ethernet": "  Ethernet",
-        "format-linked": "  Linked (No IP)",
-        "format-disconnected": "  Disconnected",
+        "format-wifi": "    {essid}",
+        "format-ethernet": "    Ethernet",
+        "format-linked": "    Linked (No IP)",
+        "format-disconnected": "    Disconnected",
         "tooltip": false,
     },
 
     "pulseaudio": {
-        "format": "{icon} {volume}%",
-        "format-muted": "  {volume}%",
-        "format-bluetooth": " {volume}%",
-        "format-bluetooth-muted": "  {volume}%",
+        "format": "{icon}   {volume}%",
+        "format-muted": "    {volume}%",
+        "format-bluetooth": "    {volume}%",
+        "format-bluetooth-muted": "    {volume}%",
         "format-icons": {
             "headphone": " ",
             "headset": " ",

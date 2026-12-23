@@ -43,8 +43,11 @@ case "${file,,}" in
             setsid -f mpvpaper --auto-pause --auto-mode FULL \
                 -o "no-audio loop-file=inf hwdec=auto panscan=1.0" ALL "$file" &>/dev/null
         else
-            notify-send -a Wallpaper "Falta o mpvpaper" "Rode ~/dotfiles/scripts/install-viegphunt.sh"
+            notify-send -a Wallpaper "Falta o mpvpaper" "Rode o install.sh do repositório"
         fi ;;
     *) show "$file" ;;
 esac
 echo "$file" > "$current"
+
+# Vidro da barra e do Alt+Tab na cor do wallpaper.
+~/.config/viegphunt/glass_colors.py "$file"
