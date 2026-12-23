@@ -70,3 +70,6 @@ hl.bind(mod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Sair
 hl.bind(mod .. " + SHIFT + M", hl.dsp.exit())
+
+-- Discord: Page Down ativa/desativa o microfone (atalho global via portal)
+hl.bind("Next", hl.dsp.global("discord:discord-toggle-mute"))
