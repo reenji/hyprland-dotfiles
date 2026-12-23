@@ -106,6 +106,8 @@ done
 link "fastfetch/config-$lang.jsonc" fastfetch/config.jsonc
 mkdir -p ~/Pictures/Wallpapers ~/Pictures/Screenshots ~/.cache "$HOME/Videos/gif terminal"
 touch ~/.cache/glass.css
+# Copies, not links: the random pick only takes regular files. Yours are never overwritten.
+cp --update=none "$here"/wallpapers/* ~/Pictures/Wallpapers/
 
 # PC specs when the terminal opens, and the gif-terminal command.
 grep -qsF fastfetch/shell.sh ~/.bashrc ||
@@ -115,7 +117,7 @@ grep -qsF fastfetch/shell.sh ~/.bashrc ||
 echo "$lang" > ~/.config/dotfiles-lang
 
 echo
-t "Done. Put images, GIFs or videos in ~/Pictures/Wallpapers, adjust
+t "Done. The wallpapers are in ~/Pictures/Wallpapers (add your own there). Adjust
 hypr/modules/monitors.lua to your monitor and log in to the Hyprland session." \
-  "Pronto. Coloque imagens, GIFs ou vídeos em ~/Pictures/Wallpapers, ajuste
+  "Pronto. Os wallpapers estão em ~/Pictures/Wallpapers (ponha os seus lá também). Ajuste
 hypr/modules/monitors.lua ao seu monitor e entre na sessão Hyprland."
