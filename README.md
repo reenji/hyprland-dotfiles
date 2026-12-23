@@ -4,7 +4,7 @@
   </a>
 </p>
 
-# Hyprland: glass tinted by your wallpaper
+This repository contains all of my personal dotfiles
 
 **English** · [Português](https://github.com/reenji/hyprland-dotfiles/tree/portugues)
 
