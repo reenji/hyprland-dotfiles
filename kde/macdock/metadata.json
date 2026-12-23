@@ -2,8 +2,8 @@
     "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
         "Id": "org.hykm.macdock",
-        "Name": "Dock estilo Mac",
-        "Description": "Dock com ampliação dos ícones e Launchpad",
+        "Name": "Mac-style Dock",
+        "Description": "Dock with icon magnification and Launchpad",
         "Icon": "view-app-grid",
         "License": "MIT",
         "Version": "1.0"

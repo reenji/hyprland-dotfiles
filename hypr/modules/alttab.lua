@@ -1,9 +1,9 @@
--- Alt+Tab: percorre as janelas da mais recente à mais antiga, inclusive as
--- minimizadas e as dos scratchpads; soltar o Alt foca a escolhida.
--- A lista na tela é desenhada por viegphunt/alttab.py, avisado por eventos.
+-- Alt+Tab: cycles through windows from most to least recent, including minimized
+-- and scratchpad ones; releasing Alt focuses the chosen window.
+-- The on-screen list is drawn by viegphunt/alttab.py, driven by events.
 local minimize = require("modules.minimize")
 
-local list  = nil -- endereços, enquanto o Alt estiver pressionado
+local list  = nil -- addresses, while Alt is held
 local index = 1
 local shown = false
 local poll, delay, cancel
@@ -19,15 +19,15 @@ local function find(address)
 end
 
 local function focus(win)
-    -- Restaurar antes de focar: o contrário abriria o workspace das minimizadas
-    -- e outra janela dele entraria no histórico de foco.
+    -- Restore before focusing: the other way round would open the minimized
+    -- workspace and put another of its windows in the focus history.
     if minimize.is_minimized(win) then
         minimize.restore(win)
     else
         hl.dispatch(hl.dsp.focus({ window = win }))
     end
-    -- Um scratchpad ainda aberto cobriria a janela. Só fecha depois do foco,
-    -- também para não sujar o histórico.
+    -- A scratchpad left open would cover the window. Close it only after
+    -- focusing, again to keep the history clean.
     local open = hl.get_active_special_workspace()
     win = find(win.address)
     if open and win and win.workspace and win.workspace.name ~= open.name then
@@ -59,16 +59,16 @@ local function start()
 
     list = {}
     for i, win in ipairs(wins) do list[i] = win.address end
-    -- Sem janela em foco, o primeiro Tab já deve cair na mais recente.
+    -- With no focused window, the first Tab must land on the most recent one.
     local active = hl.get_active_window()
     index = (active and active.address == list[1]) and 1 or 0
 
-    -- O Hyprland não dispara o bind de soltar o Alt depois de uma combinação,
-    -- então a tecla é consultada enquanto a troca está em andamento.
+    -- Hyprland does not fire a release bind for Alt after a key combination, so
+    -- the key is polled while switching.
     poll = hl.timer(function()
         if not hl.is_key_down("Alt_L") then finish(true) end
     end, { timeout = 15, type = "repeat" })
-    -- Num toque rápido a troca é direta, sem piscar a lista.
+    -- A quick tap switches directly, without flashing the list.
     delay = hl.timer(function()
         if not list then return end
         shown = true
@@ -87,9 +87,9 @@ end
 
 hl.bind("ALT + Tab", function() step(1) end, { repeating = true })
 hl.bind("ALT + SHIFT + Tab", function() step(-1) end, { repeating = true })
--- Só existe durante a troca, para não roubar o Alt+Esc dos apps.
+-- Only active while switching, so apps keep their own Alt+Esc.
 cancel = hl.bind("ALT + Escape", function() finish(false) end)
 cancel:set_enabled(false)
 
--- ignore_alpha deixa a sombra em volta do painel fora do desfoque.
+-- ignore_alpha keeps the shadow around the panel out of the blur.
 hl.layer_rule({ match = { namespace = "alttab" }, blur = true, ignore_alpha = 0.3 })

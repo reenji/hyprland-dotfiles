@@ -11,7 +11,7 @@
 @define-color blue       #89b4fa;
 @define-color gray       #45475a;
 
-/* Vidro da barra e do Alt+Tab. Padrão; viegphunt/glass_colors.py gera a versão
-   com a cor do wallpaper em ~/.cache/glass.css. */
+/* Glass of the bar and Alt+Tab. Defaults; viegphunt/glass_colors.py writes the
+   wallpaper-coloured version to ~/.cache/glass.css. */
 @define-color glass_tint   #1e1e2e;
 @define-color glass_accent #ffffff;

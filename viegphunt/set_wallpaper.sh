@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Aplica um wallpaper: imagem ou GIF (awww) ou vídeo (mpvpaper).
-# Uso: set_wallpaper.sh <arquivo> | --random | --init (restaura o último)
+# Sets a wallpaper: image or GIF (awww) or video (mpvpaper).
+# Usage: set_wallpaper.sh <file> | --random | --init (restores the last one)
 set -uo pipefail
 . ~/.config/viegphunt/lang.sh
 dir="$HOME/Pictures/Wallpapers"
 current="$HOME/.cache/wallpaper-current"
-# Fora de ~/.cache/awww: o awww apaga o que não reconhece nessa pasta.
+# Outside ~/.cache/awww: awww deletes what it does not recognise in there.
 still="$HOME/.cache/wallpaper-lock.png"
 
 random() {
@@ -13,7 +13,7 @@ random() {
         -regextype posix-extended -iregex '.*\.(png|jpe?g|webp|gif|mp4|webm|mkv|mov)' | shuf -n 1
 }
 
-# Logo após o login o monitor pode ainda não estar pronto: tenta por 5 s.
+# Right after login the monitor may not be ready yet: retry for 5 s.
 show() {
     for _ in {1..10}; do
         awww img "$1" --transition-type any --transition-duration 2 && return
@@ -32,7 +32,7 @@ esac
 [ -f "$file" ] || exit 1
 file=$(realpath "$file")
 
-# Quadro parado: fundo da tela de bloqueio e o que aparece até o vídeo abrir.
+# Still frame: lock screen background, and what shows until the video starts.
 ffmpeg -v error -y -i "$file" -vf "scale='min(1920,iw)':-2" -frames:v 1 "$still" || exit 1
 pkill -x mpvpaper
 
@@ -40,7 +40,7 @@ case "${file,,}" in
     *.mp4 | *.webm | *.mkv | *.mov)
         show "$still"
         if command -v mpvpaper >/dev/null; then
-            # Pausa quando está coberto ou há janela em tela cheia.
+            # Pauses when covered or when a window is full screen.
             setsid -f mpvpaper --auto-pause --auto-mode FULL \
                 -o "no-audio loop-file=inf hwdec=auto panscan=1.0" ALL "$file" &>/dev/null
         else
@@ -51,5 +51,5 @@ case "${file,,}" in
 esac
 echo "$file" > "$current"
 
-# Vidro da barra e do Alt+Tab na cor do wallpaper.
+# Glass of the bar and Alt+Tab in the wallpaper's colour.
 ~/.config/viegphunt/glass_colors.py "$file"

@@ -1,4 +1,4 @@
--- Visual do ViegPhunt (github.com/ViegPhunt/Dotfiles), convertido para Lua.
+-- ViegPhunt's look (github.com/ViegPhunt/Dotfiles), converted to Lua.
 hl.config({
     general = {
         gaps_in          = 2,
@@ -26,8 +26,8 @@ hl.config({
             ignore_opacity = true,
         },
     },
-    -- Igual ao layout Tile do Krohnkite: principal à esquerda com metade da
-    -- tela, e janelas novas no fim da pilha à direita.
+    -- Same as Krohnkite's Tile layout: main window on the left half of the
+    -- screen, new windows at the end of the stack on the right.
     master = {
         orientation = "left",
         mfact       = 0.5,
@@ -51,9 +51,9 @@ hl.animation({ leaf = "fade",        enabled = true, speed = 3, bezier = "ease" 
 hl.animation({ leaf = "border",      enabled = true, speed = 2, bezier = "ease" })
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "overshot", style = "slide" })
 
--- Vidro fosco na barra, no menu de saída e nas notificações.
+-- Frosted glass on the bar, the logout menu and the notifications.
 hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true })
--- ignore_alpha: só as ilhas da barra são desfocadas, não o vão entre elas.
+-- ignore_alpha: only the bar's islands are blurred, not the gaps between them.
 hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ match = { namespace = "swaync-(control-center|notification-window)" }, blur = true, ignore_alpha = 0.5 })
 

@@ -1,7 +1,7 @@
-/* Mesmo vidro do Alt+Tab (viegphunt/alttab.py): painel quase transparente, com
-   a luz batendo em cima. O desfoque vem do Hyprland (hypr/modules/look.lua). */
+/* Same glass as Alt+Tab (viegphunt/alttab.py): an almost transparent panel, lit
+   from above. Hyprland does the blur (hypr/modules/look.lua). */
 @import "../colors/colors.css";
-@import "../../.cache/glass.css"; /* cor tirada do wallpaper */
+@import "../../.cache/glass.css"; /* colour taken from the wallpaper */
 
 * {
     font-family: "Inter", "JetBrainsMono Nerd Font";
@@ -17,7 +17,7 @@ window#waybar {
     background: transparent;
 }
 
-/* As três ilhas */
+/* The three islands */
 .modules-left,
 .modules-center,
 .modules-right {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Instala os pacotes (Arch Linux) e liga as configurações em ~/.config.
-# Rode como usuário normal: só os comandos com sudo alteram o sistema.
+# Installs the packages (Arch Linux) and links the configuration into ~/.config.
+# Run it as a normal user: only the sudo commands change the system.
 set -euo pipefail
 
 lang=en install=yes
@@ -26,13 +26,24 @@ t() { if [ "$lang" = pt ]; then echo "$2"; else echo "$1"; fi; }
 [ "$EUID" -ne 0 ] || { t "Do not run this with sudo." "Não rode com sudo."; exit 1; }
 here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 
+# Each language has its own branch, with the code comments translated.
+branch=main
+[ "$lang" = pt ] && branch=portugues
+case "$(git -C "$here" branch --show-current 2>/dev/null)" in
+    "$branch") ;;
+    main | portugues)
+        if git -C "$here" switch -q "$branch"; then exec "$here/install.sh" "$@"; fi
+        t "Could not switch to branch $branch; code comments stay as they are." \
+            "Não deu para mudar para a branch $branch; os comentários do código ficam como estão." ;;
+esac
+
 packages() {
     command -v pacman >/dev/null || {
         t "This installer only supports Arch Linux and derivatives." "Este instalador é só para Arch Linux e derivados."
         exit 1
     }
 
-    # sudo: atualiza o sistema e instala os pacotes oficiais.
+    # sudo: updates the system and installs the official packages.
     sudo pacman -Syu --needed \
         hyprland hyprlock hyprshot xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
         polkit-kde-agent plasma-integration \
@@ -45,11 +56,11 @@ packages() {
         cliphist wl-clipboard gpu-screen-recorder ffmpeg libnotify mpv \
         git base-devel
 
-    # AUR, nas revisões lidas em 2026-12-22. O makepkg usa sudo só para instalar.
+    # AUR, at the revisions reviewed on 2026-12-22. makepkg uses sudo only to install.
     local build=~/.cache/viegphunt-build name rev
     mkdir -p "$build"
     gpg --list-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F &>/dev/null ||
-        gpg --keyserver hkps://keys.openpgp.org --recv-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F # assinatura do wlogout
+        gpg --keyserver hkps://keys.openpgp.org --recv-keys F4FDB18A9937358364B276E9E25D679AF73C6D2F # wlogout signature
     while read -r name rev; do
         if pacman -Q "$name" &>/dev/null; then continue; fi
         [ -d "$build/$name/.git" ] || git clone "https://aur.archlinux.org/$name.git" "$build/$name"
@@ -63,15 +74,15 @@ mpvpaper 722e4f19d16466d5e96650bc14294bbebe00c822
 P
     rm -rf "$build"
 
-    # sudo: gera o idioma português, usado pelos apps na sessão do Hyprland.
-    # O idioma do resto do sistema não muda.
+    # sudo: generates the Portuguese locale, used by apps in the Hyprland session.
+    # The language of the rest of the system does not change.
     if [ "$lang" = pt ] && ! locale -a | grep -qx pt_BR.utf8; then
         sudo sed -i 's/^#[[:space:]]*\(pt_BR\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
         sudo locale-gen
     fi
 }
 
-# Liga ~/.config/<item> a este repositório. O que já existia vai para o backup.
+# Links ~/.config/<item> to this repository. Whatever was there goes to the backup.
 backup="$HOME/.config/backup-dotfiles-$(date +%Y%m%d-%H%M%S)"
 link() {
     local source="$here/$1" target="$HOME/.config/$1"
@@ -94,7 +105,7 @@ done
 mkdir -p ~/Pictures/Wallpapers ~/Pictures/Screenshots ~/.cache
 touch ~/.cache/glass.css
 
-# Lido por viegphunt/lang.sh e hypr/modules/session.lua.
+# Read by viegphunt/lang.sh and hypr/modules/session.lua.
 echo "$lang" > ~/.config/dotfiles-lang
 
 echo

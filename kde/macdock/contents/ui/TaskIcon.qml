@@ -13,7 +13,7 @@ DockIcon {
     readonly property bool isWindow: model.IsWindow === true || model.IsGroupParent === true
     readonly property url launcher: model.LauncherUrlWithoutIcon ?? ""
 
-    // Próxima janela do grupo, a partir da ativa.
+    // Next window of the group, starting from the active one.
     function activateGroup(): void {
         let next = 0;
         for (let i = 0; i < model.ChildCount; i++) {
@@ -23,7 +23,7 @@ DockIcon {
         tasksModel.requestActivate(tasksModel.makeModelIndex(row, next));
     }
 
-    // Diz ao KWin para onde a janela "escorre" ao minimizar.
+    // Tells KWin where the window "pours" into when minimized.
     function publishGeometry(): void {
         if (!isWindow || !Window.window)
             return;
@@ -64,14 +64,14 @@ DockIcon {
         placement: PlasmaExtras.Menu.TopPosedLeftAlignedPopup
 
         PlasmaExtras.MenuItem {
-            text: "Nova janela"
+            text: "New Window"
             icon: "window-new"
             onClicked: root.tasksModel.requestNewInstance(root.modelIndex)
         }
         PlasmaExtras.MenuItem {
             readonly property bool pinned: root.tasksModel.launcherPosition(root.launcher) !== -1
 
-            text: pinned ? "Remover do Dock" : "Manter no Dock"
+            text: pinned ? "Remove from Dock" : "Keep in Dock"
             icon: pinned ? "window-unpin" : "window-pin"
             onClicked: {
                 if (pinned)
@@ -81,7 +81,7 @@ DockIcon {
             }
         }
         PlasmaExtras.MenuItem {
-            text: "Encerrar"
+            text: "Quit"
             icon: "window-close"
             visible: root.isWindow
             onClicked: root.tasksModel.requestClose(root.modelIndex)

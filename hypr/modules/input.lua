@@ -3,11 +3,11 @@ hl.config({
         kb_layout    = "us",
         sensitivity  = 0,
 
-        -- Foco como no KWin: só clique ou atalho troca a janela ativa.
+        -- Focus as in KWin: only a click or a shortcut changes the active window.
         follow_mouse   = 2,
-        focus_on_close = 2, -- ao fechar, volta para a última janela usada
+        focus_on_close = 2, -- on close, go back to the last used window
     },
     cursor = {
-        no_warps = true, -- mudar o foco pelo teclado não move o mouse
+        no_warps = true, -- changing focus with the keyboard does not move the mouse
     },
 })

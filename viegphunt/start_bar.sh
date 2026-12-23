@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Abre a barra no idioma escolhido. Ela importa estes dois arquivos do cache.
+# Starts the bar in the chosen language. It imports these two cache files.
 . ~/.config/viegphunt/lang.sh
 mkdir -p ~/.cache
 ln -sfn ~/.config/waybar/"lang-$ui_lang.json" ~/.cache/waybar-lang.json

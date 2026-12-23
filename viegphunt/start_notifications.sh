@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Abre as notificações no idioma escolhido (o swaync não tem tradução própria).
+# Starts notifications in the chosen language (swaync has no translations).
 . ~/.config/viegphunt/lang.sh
 [ "$ui_lang" = pt ] || exec swaync
 config=~/.cache/swaync-pt.json

@@ -8,7 +8,7 @@ import org.kde.kitemmodels as KItemModels
 import org.kde.layershell as LayerShell
 import org.kde.plasma.private.kicker as Kicker
 
-// Todos os apps em tela cheia, com busca.
+// Every app, full screen, with search.
 Window {
     id: win
 
@@ -97,7 +97,7 @@ Window {
 
         Item {
             anchors.fill: parent
-            // Os apps "chegam" de perto, como no macOS.
+            // The apps zoom in from up close, as in macOS.
             scale: win.shown ? 1 : 1.15
 
             Behavior on scale {

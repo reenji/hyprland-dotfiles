@@ -1,6 +1,12 @@
+<p align="center">
+  <a href="https://github.com/reenji/hyprland-dotfiles">
+    <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=40&duration=3500&pause=1200&color=E85D9E&center=true&vCenter=true&width=600&height=80&lines=reenji+dotfiles" alt="reenji dotfiles">
+  </a>
+</p>
+
 # Hyprland: glass tinted by your wallpaper
 
-**English** · [Português](README.pt-BR.md)
+**English** · [Português](https://github.com/reenji/hyprland-dotfiles/tree/portugues)
 
 My Hyprland setup (0.57, configured in Lua) on Arch Linux. The bar and the
 Alt+Tab switcher are frosted glass, and take their colour from the wallpaper.
@@ -34,7 +40,8 @@ cd ~/dotfiles
 ```
 
 Everything is in English by default. For Brazilian Portuguese, use
-`./install.sh --portuguese`.
+`./install.sh --portuguese`: it also switches to the `portugues` branch, where the
+code comments are in Portuguese.
 
 The installer updates the system, installs the packages (official ones plus four
 from the AUR) and links this folder into `~/.config`, so **keep the folder**.
@@ -93,7 +100,7 @@ scroll, delete the last line of `hypr/modules/binds.lua`.
 | Alt+Tab style | `CSS` in `viegphunt/alttab.py` |
 | Strength of the wallpaper colour | `viegphunt/glass_colors.py` |
 
-Comments in the code are in Portuguese. The `kde/` folder is separate: a macOS
+The `kde/` folder is separate: a macOS
 look for Plasma that the installer does not apply.
 
 ## Credits

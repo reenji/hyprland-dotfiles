@@ -9,9 +9,9 @@ import org.kde.layershell as LayerShell
 import org.kde.plasma.plasmoid
 import org.kde.taskmanager as TaskManager
 
-// Duas janelas de tamanho fixo: esta só desenha e deixa os cliques passarem;
-// "input" recebe o mouse e tem só a altura do dock. Uma janela única teria de
-// crescer com a ampliação, e o dock piscaria com o mouse parado.
+// Two fixed-size windows: this one only draws and lets clicks through; "input"
+// takes the mouse and is only as tall as the dock. A single window would have to
+// grow with the magnification, and the dock would flicker under a still mouse.
 Window {
     id: win
 
@@ -24,15 +24,15 @@ Window {
     readonly property int dotSpace: 5
     readonly property int margin: 6
     readonly property int panelHeight: iconSize + pad * 2 + dotSpace
-    readonly property real reach: iconSize * 3        // alcance da ampliação
+    readonly property real reach: iconSize * 3        // magnification range
     readonly property real restWidth: (tasks.count + 2) * (iconSize + gap) + gap + 1
     readonly property real growth: (maxZoom - 1) * iconSize * reach / (iconSize + gap)
-    // 0 em repouso, 1 com o mouse no dock
+    // 0 at rest, 1 with the mouse on the dock
     property real strength: area.inside ? 1 : 0
     property real mouse: 0
 
-    // Tamanho do ícone de índice i. Usa posições de repouso: as reais mudam
-    // com a ampliação, e isso criaria um ciclo.
+    // Size of the icon at index i. Uses resting positions: the real ones change
+    // with the magnification, which would create a loop.
     function zoomAt(index: int): real {
         const center = gap + index * (iconSize + gap) + iconSize / 2 + (index > tasks.count ? 1 + gap : 0);
         const d = Math.abs(mouse - center);
@@ -146,7 +146,7 @@ Window {
             maxZoom: win.maxZoom
             zoom: win.zoomAt(tasks.count + 1)
             source: trash.count > 0 ? "user-trash-full" : "user-trash"
-            label: "Lixeira"
+            label: "Trash"
             onClicked: Qt.openUrlExternally("trash:/")
         }
     }
@@ -166,7 +166,7 @@ Window {
         LayerShell.Window.exclusionZone: win.panelHeight + win.margin
         LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityNone
 
-        // Onde o menu do botão direito aparece
+        // Where the right-click menu appears
         Item {
             id: menuAnchor
 
@@ -177,11 +177,11 @@ Window {
         MouseArea {
             id: area
 
-            // As bordas da janela, fora do dock, não contam.
+            // The window's edges, outside the dock, do not count.
             readonly property bool inside: containsMouse && Math.abs(mouseX - width / 2) < (win.restWidth + win.growth * win.strength) / 2
             readonly property DockIcon current: inside ? iconAt(mouseX, row.width) : null
 
-            // O segundo argumento só refaz a conta quando os ícones mudam de tamanho.
+            // The second argument only redoes the maths when the icons change size.
             function iconAt(x: real, rowWidth: real): DockIcon {
                 for (const item of row.children) {
                     const left = row.x + item.x - win.gap / 2;

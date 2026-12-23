@@ -1,5 +1,5 @@
--- Janelas que aparecem e somem por cima do workspace atual.
--- Se o scratchpad estiver vazio, o atalho também abre o app.
+-- Windows that appear and disappear on top of the current workspace.
+-- If the scratchpad is empty, the shortcut also opens the app.
 local pads = {
     { name = "music",  key = "M",   cmd = "spotify-launcher",               class = "(?i)spotify" },
     { name = "chat",   key = "D",   cmd = "discord",                        class = "(?i)discord" },

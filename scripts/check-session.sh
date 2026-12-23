@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rode dentro do Hyprland. Salva o diagnóstico em ~/.cache/hypr-check.log
+# Run inside Hyprland. Saves the diagnostics to ~/.cache/hypr-check.log
 mkdir -p ~/.cache
 {
     date

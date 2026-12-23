@@ -1,5 +1,5 @@
 {
-    // Textos no idioma escolhido (viegphunt/start_bar.sh).
+    // Texts in the chosen language (viegphunt/start_bar.sh).
     "include": ["~/.cache/waybar-lang.json"],
 
     "modules-left": ["custom/power", "hyprland/workspaces"],
@@ -20,7 +20,7 @@
         "cursor": true,
     },
 
-    // Clique: minimiza a janela em foco; nas outras, traz para a frente.
+    // Click: minimizes the focused window; brings other windows to the front.
     "wlr/taskbar": {
         "format": "{icon}",
         "icon-size": 26,

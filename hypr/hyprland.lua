@@ -1,4 +1,4 @@
--- Ponto de entrada: cada etapa da configuração vive em um módulo.
+-- Entry point: each part of the configuration lives in its own module.
 require("modules.nvidia")
 require("modules.session")
 require("modules.monitors")

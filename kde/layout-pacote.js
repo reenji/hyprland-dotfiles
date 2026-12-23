@@ -1,4 +1,4 @@
-// Barra do pacote plasma6-macos e dock próprio.
+// Bar from the plasma6-macos package, and our own dock.
 for (const panel of panels())
     panel.remove();
 
@@ -13,7 +13,7 @@ function add(panel, type, groups = {}) {
 }
 const gap = { General: { expanding: false, length: 10 } };
 
-// --- Barra do topo ---
+// --- Top bar ---
 const bar = new Panel;
 bar.location = "top";
 bar.height = 34;
@@ -23,10 +23,10 @@ bar.hiding = "none";
 bar.opacity = "translucent";
 
 add(bar, "org.kde.plasma.panelspacer", gap);
-// Menu da maçã
+// Apple menu
 const prompt = "qdbus6 org.kde.LogoutPrompt /LogoutPrompt ";
 add(bar, "org.51n7.kMenu", { Apperance: {
-    labelList: ["Sobre este computador", "Ajustes do sistema...", "Loja de apps...", "Forçar encerrar...", "Repouso", "Reiniciar...", "Desligar...", "Bloquear tela", "Sair"],
+    labelList: ["About This Computer", "System Settings...", "App Store...", "Force Quit...", "Sleep", "Restart...", "Shut Down...", "Lock Screen", "Log Out"],
     iconList: ["help-hint", "settings-configure", "update-none", "error", "system-suspend", "system-reboot", "system-shutdown", "system-lock-screen", "system-log-out"],
     cmdList: ["kinfocenter", "systemsettings", "plasma-discover", "qdbus6 org.kde.KWin /KWin killWindow", "systemctl suspend", prompt + "promptReboot", prompt + "promptShutDown", "loginctl lock-session", prompt + "promptLogout"],
     separatorList: Array(9).fill("false"),
@@ -69,5 +69,5 @@ add(bar, "org.kde.plasma.digitalclock", { Appearance: {
 } });
 add(bar, "org.kde.plasma.panelspacer", gap);
 
-// O dock é um widget próprio (macdock/), invisível na barra.
+// The dock is our own widget (macdock/), invisible in the bar.
 add(bar, "org.hykm.macdock");
