@@ -25,6 +25,7 @@ Alt+Tab switcher are frosted glass, and take their colour from the wallpaper.
 - **Minimize windows**, which Hyprland lacks: `Super+Z`, or click in the bar.
 - **Scratchpads** for Spotify, Discord and btop.
 - **Live wallpapers:** image, GIF or video.
+- **PC specs in the terminal** (fastfetch), next to a GIF of your choice.
 - App menu, clipboard history, emojis, screen recording, notification center,
   lock screen and logout menu.
 
@@ -59,10 +60,25 @@ Then:
 3. Log out and log in to Hyprland.
 4. Pick a wallpaper with `Super+W`.
 
+### Terminal GIF
+
+Put a GIF, video or image in `~/Videos/gif terminal` and run `gif-terminal` with
+its name:
+
+```bash
+gif-terminal            # lists what is in the folder
+gif-terminal cat        # uses cat.gif, cat.mp4, cat.png...
+gif-terminal cat 1.3    # the same, 1.3x faster
+```
+
+It converts the file (first 20 seconds) and shows up in every new kitty window.
+Until you choose one, the Arch logo is shown.
+
 ### Undo
 
 Delete the links in `~/.config` (`colors`, `hypr`, `rofi`, `swaync`, `viegphunt`,
-`waybar`, `wlogout` and `kitty/kitty.conf`) and move your backup back.
+`waybar`, `wlogout`, `kitty/kitty.conf` and `fastfetch`), the `fastfetch/shell.sh`
+line in `~/.bashrc`, and move your backup back.
 
 ## Shortcuts
 
@@ -97,6 +113,7 @@ scroll, delete the last line of `hypr/modules/binds.lua`.
 | Borders, gaps, animations, blur | `hypr/modules/look.lua` |
 | Bar style | `waybar/style.css` |
 | Bar contents | `waybar/config` |
+| PC specs in the terminal | `fastfetch/config-en.jsonc` |
 | Power menu | `wlogout/style.css`; size in `viegphunt/power_menu.sh` |
 | Lock screen | `hypr/hyprlock.conf`; texts in `viegphunt/lock.sh` |
 | Alt+Tab style | `CSS` in `viegphunt/alttab.py` |

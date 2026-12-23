@@ -47,7 +47,7 @@ packages() {
     sudo pacman -Syu --needed \
         hyprland hyprlock hyprshot xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
         polkit-kde-agent plasma-integration \
-        waybar swaync rofi rofi-emoji awww kitty jq \
+        waybar swaync rofi rofi-emoji awww kitty fastfetch jq \
         python python-gobject gtk3 gtk-layer-shell \
         networkmanager network-manager-applet \
         wireplumber pipewire-pulse libpulse pavucontrol playerctl \
@@ -82,15 +82,15 @@ P
     fi
 }
 
-# Links ~/.config/<item> to this repository. Whatever was there goes to the backup.
+# link <item> [target]: links ~/.config/<target> to this repository. Whatever was there goes to the backup.
 backup="$HOME/.config/backup-dotfiles-$(date +%Y%m%d-%H%M%S)"
 link() {
-    local source="$here/$1" target="$HOME/.config/$1"
+    local source="$here/$1" target="$HOME/.config/${2:-$1}"
     [ "$(readlink -f "$target")" = "$source" ] && return
     if [ -e "$target" ] || [ -L "$target" ]; then
-        mkdir -p "$(dirname "$backup/$1")"
-        mv "$target" "$backup/$1"
-        echo "Backup: $backup/$1"
+        mkdir -p "$(dirname "$backup/${2:-$1}")"
+        mv "$target" "$backup/${2:-$1}"
+        echo "Backup: $backup/${2:-$1}"
     fi
     mkdir -p "$(dirname "$target")"
     ln -s "$source" "$target"
@@ -99,11 +99,16 @@ link() {
 
 [ "$install" = no ] || packages
 
-for item in colors hypr rofi swaync viegphunt waybar wlogout kitty/kitty.conf; do
+for item in colors hypr rofi swaync viegphunt waybar wlogout kitty/kitty.conf fastfetch/shell.sh; do
     link "$item"
 done
-mkdir -p ~/Pictures/Wallpapers ~/Pictures/Screenshots ~/.cache
+link "fastfetch/config-$lang.jsonc" fastfetch/config.jsonc
+mkdir -p ~/Pictures/Wallpapers ~/Pictures/Screenshots ~/.cache "$HOME/Videos/gif terminal"
 touch ~/.cache/glass.css
+
+# PC specs when the terminal opens, and the gif-terminal command.
+grep -qsF fastfetch/shell.sh ~/.bashrc ||
+    printf '\n[ -f ~/.config/fastfetch/shell.sh ] && . ~/.config/fastfetch/shell.sh\n' >> ~/.bashrc
 
 # Read by viegphunt/lang.sh and hypr/modules/session.lua.
 echo "$lang" > ~/.config/dotfiles-lang
