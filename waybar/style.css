@@ -104,12 +104,21 @@ window#waybar {
 
 @import "../../.cache/waybar-dock.css"; /* joins the island to the open mixer */
 
+/* Outline of today in the calendar (waybar/config) */
+#clock.calendar-today {
+    color: @glass_accent;
+    transition: none; /* the bar reads the colour right away */
+}
+
+/* Calendar and other tooltips */
 tooltip {
-    border-radius: 14px;
-    border: 1px solid alpha(white, 0.22);
-    background-color: alpha(@background, 0.92);
+    border-radius: 16px;
+    border: 1px solid alpha(@glass_accent, 0.30);
+    background-image: linear-gradient(160deg, alpha(white, 0.16), alpha(white, 0.03) 45%, alpha(white, 0.07));
+    background-color: alpha(@glass_tint, 0.60);
 }
 
 tooltip label {
-    color: @foreground;
+    color: white;
+    text-shadow: none; /* it made the day's outline thicker */
 }

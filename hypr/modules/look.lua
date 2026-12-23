@@ -63,8 +63,10 @@ hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "oversh
 -- Frosted glass on the bar, the logout menu and the notifications.
 hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true })
 -- ignore_alpha: only the bar's islands are blurred, not the gaps between them.
-hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.3 })
+hl.layer_rule({ match = { namespace = "waybar" }, blur = true, blur_popups = true, ignore_alpha = 0.3 })
 hl.layer_rule({ match = { namespace = "swaync-(control-center|notification-window)" }, blur = true, ignore_alpha = 0.5 })
+-- The notification center slides down from the top and back up, like the mixer.
+hl.layer_rule({ match = { namespace = "swaync-control-center" }, animation = "slide top" })
 -- The panel slides out of the bar by itself; Hyprland's animation would move the whole screen.
 hl.layer_rule({ match = { namespace = "volume-panel" }, blur = true, ignore_alpha = 0.3, no_anim = true })
 hl.layer_rule({ match = { namespace = "swayosd" }, blur = true, ignore_alpha = 0.3 })
