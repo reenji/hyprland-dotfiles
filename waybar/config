@@ -67,10 +67,12 @@
         "calendar": {
             "mode": "month",
             "format": {
-                "months": "<span color='#F5C2E7'><b>{}</b></span>",
-                "weekdays": "<span color='#89B4FA'><b>{}</b></span>",
-                "days": "<span color='#CDD6F4'><b>{}</b></span>",
-                "today": "<span color='#F9E2AF'><b>{}</b></span>",
+                "months": "<b>{}</b>",
+                "weekdays": "<span alpha='60%'><b>{}</b></span>",
+                "days": "<b>{}</b>",
+                // Contorno em volta do dia: um quadrado da Nerd Font que não ocupa espaço
+                // (os espaçamentos negativos). A cor é a de .calendar-today no style.css.
+                "today": "<span class='today' alpha='60%' font='JetBrainsMono Nerd Font' size='36000' weight='normal' rise='-8191' line_height='0.1' letter_spacing='-33057'>▢</span><span letter_spacing='-36574'> </span><b>{}</b>",
             }
         },
         "on-click": "swaync-client -t -sw",

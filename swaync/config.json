@@ -36,10 +36,6 @@
         "notifications"
     ],
     "widget-config": {
-        "mpris": {
-            "image-size": 40,
-            "image-radius": 0
-        },
         "volume": {
             "label": " 󰕾 ",
             "expand-button-label": " ",
