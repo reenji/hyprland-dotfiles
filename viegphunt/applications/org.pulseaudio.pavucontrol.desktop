@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Volume Control
+Name[pt_BR]=Controle de volume
+Comment=Adjust the volume level
+Comment[pt_BR]=Ajustar o nível de volume
+Exec=sh -c "exec ~/.config/viegphunt/mixer.sh"
+Icon=org.pulseaudio.pavucontrol
+StartupNotify=true
+Categories=AudioVideo;Audio;Mixer;GTK;Settings;
+Keywords=pavucontrol;PulseAudio;Microphone;Volume;Audio;Mixer;Sound;

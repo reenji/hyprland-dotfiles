@@ -69,7 +69,7 @@ case "${file,,}" in
 esac
 echo "$file" > "$current"
 
-# Glass of the bar and Alt+Tab in the wallpaper's colour.
+# Glass of the bar, Alt+Tab and the mixer in the wallpaper's colour.
 ~/.config/viegphunt/glass_colors.py "$file"
 
 # Spotify theme in the same colour; shows up when Spotify is reopened.

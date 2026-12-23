@@ -61,3 +61,7 @@ if new != old:
     with open(CHOSEN, "w") as file:
         file.write(new)
     subprocess.run(["pkill", "-USR2", "-x", "waybar"])
+    # SwayOSD only reads the colour on start; if turned off in the mixer, it stays off.
+    if subprocess.run(["pkill", "-x", "swayosd-server"]).returncode == 0:
+        subprocess.Popen([os.path.expanduser("~/.config/viegphunt/start_osd.sh")], start_new_session=True,
+                         stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

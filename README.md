@@ -8,8 +8,9 @@ This repository contains all of my personal dotfiles
 
 **English** · [Português](https://github.com/reenji/hyprland-dotfiles/tree/portugues)
 
-My Hyprland setup (0.57, configured in Lua) on Arch Linux. The bar and the
-Alt+Tab switcher are frosted glass, and take their colour from the wallpaper.
+My Hyprland setup (0.57, configured in Lua) on Arch Linux. The bar, the
+Alt+Tab switcher and the sound mixer are frosted glass, and take their colour
+from the wallpaper.
 
 ![The bar with four different wallpapers](docs/barra.png)
 
@@ -21,6 +22,12 @@ Alt+Tab switcher are frosted glass, and take their colour from the wallpaper.
   dock; tray, network, volume and clock.
 - **Alt+Tab** with icons, most recent window first. Includes minimized and
   scratchpad windows.
+- **Per-app volume mixer** that drops down from the bar when you click the
+  volume: each app's volume with its icon, the sound output, and switches for
+  [EasyEffects](https://github.com/wwmm/easyeffects) (equalizer) and
+  [SwayOSD](https://github.com/ErikReider/SwayOSD) (volume on screen). Both are on
+  by default, with a light equalizer already set (the `Vidro` preset). The full
+  mixer (pavucontrol) is on `Super+A`.
 - **Wallpaper colours:** the main colour of each new wallpaper tints the glass.
 - **Spotify theme** (optional, with [Spicetify](https://spicetify.app)): the same
   glass over the blurred wallpaper. To turn it on, change the wallpaper once, then
@@ -121,6 +128,10 @@ scroll, delete the last line of `hypr/modules/binds.lua`.
 | Power menu | `wlogout/style.css`; size in `viegphunt/power_menu.sh` |
 | Lock screen | `hypr/hyprlock.conf`; texts in `viegphunt/lock.sh` |
 | Alt+Tab style | `CSS` in `viegphunt/alttab.py` |
+| Mixer that drops down from the bar | `viegphunt/volume_panel.py` (style in `CSS`) |
+| Full mixer style | `viegphunt/themes/Vidro/gtk-4.0/gtk-dark.css` |
+| Equalizer it comes with | `viegphunt/easyeffects/Vidro.json` (first run only; after that, in EasyEffects) |
+| On-screen volume style | `viegphunt/osd.css` |
 | Strength of the wallpaper colour | `viegphunt/glass_colors.py` |
 | Spotify theme | `viegphunt/spotify_theme.css`; colours in `viegphunt/spotify_theme.py` |
 

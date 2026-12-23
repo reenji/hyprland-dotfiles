@@ -56,7 +56,16 @@ hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true })
 -- ignore_alpha: only the bar's islands are blurred, not the gaps between them.
 hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.3 })
 hl.layer_rule({ match = { namespace = "swaync-(control-center|notification-window)" }, blur = true, ignore_alpha = 0.5 })
+-- The panel slides out of the bar by itself; Hyprland's animation would move the whole screen.
+hl.layer_rule({ match = { namespace = "volume-panel" }, blur = true, ignore_alpha = 0.3, no_anim = true })
+hl.layer_rule({ match = { namespace = "swayosd" }, blur = true, ignore_alpha = 0.3 })
 
+-- Full mixer, in glass (viegphunt/mixer.sh), with the corners of the bar's islands.
+hl.window_rule({
+    name     = "glass-mixer",
+    match    = { class = "^org.pulseaudio.pavucontrol$" },
+    rounding = 16,
+})
 hl.window_rule({
     name           = "suppress-maximize-events",
     match          = { class = ".*" },

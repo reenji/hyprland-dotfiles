@@ -1,4 +1,7 @@
 {
+    // The mixer (viegphunt/volume_panel.py) changes the island's corner when it opens.
+    "reload_style_on_change": true,
+
     // Texts in the chosen language (viegphunt/start_bar.sh).
     "include": ["~/.cache/waybar-lang.json"],
 
@@ -55,7 +58,7 @@
             "headset": " ",
             "default": [" "],
         },
-        "on-click": "pavucontrol",
+        "on-click": "~/.config/viegphunt/volume_panel.py",
     },
 
     "clock": {
