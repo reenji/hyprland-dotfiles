@@ -1,0 +1,9 @@
+{
+    "network": {
+        "format-linked": "    Linked (No IP)",
+        "format-disconnected": "    Disconnected"
+    },
+    "clock": {
+        "locale": "C.UTF-8"
+    }
+}

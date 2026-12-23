@@ -1,0 +1,6 @@
+{
+    "network": {
+        "format-linked": "    Conectado (sem IP)",
+        "format-disconnected": "    Desconectado"
+    }
+}

@@ -3,9 +3,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("/usr/lib/polkit-kde-authentication-agent-1")
 
     -- Notificações, barra, rede e wallpaper.
-    hl.exec_cmd("swaync")
-    -- O estilo da barra importa este arquivo e ela não abre se ele faltar.
-    hl.exec_cmd("touch ~/.cache/glass.css; exec waybar")
+    hl.exec_cmd("~/.config/viegphunt/start_notifications.sh")
+    hl.exec_cmd("~/.config/viegphunt/start_bar.sh")
     hl.exec_cmd("~/.config/viegphunt/alttab.py")
     hl.exec_cmd("nm-applet --indicator")
     hl.exec_cmd("awww-daemon")

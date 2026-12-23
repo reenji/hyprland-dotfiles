@@ -2,6 +2,7 @@
 # Aplica um wallpaper: imagem ou GIF (awww) ou vídeo (mpvpaper).
 # Uso: set_wallpaper.sh <arquivo> | --random | --init (restaura o último)
 set -uo pipefail
+. ~/.config/viegphunt/lang.sh
 dir="$HOME/Pictures/Wallpapers"
 current="$HOME/.cache/wallpaper-current"
 # Fora de ~/.cache/awww: o awww apaga o que não reconhece nessa pasta.
@@ -43,7 +44,8 @@ case "${file,,}" in
             setsid -f mpvpaper --auto-pause --auto-mode FULL \
                 -o "no-audio loop-file=inf hwdec=auto panscan=1.0" ALL "$file" &>/dev/null
         else
-            notify-send -a Wallpaper "Falta o mpvpaper" "Rode o install.sh do repositório"
+            notify-send -a Wallpaper "$(t "mpvpaper is missing" "Falta o mpvpaper")" \
+                "$(t "Run install.sh from the repository" "Rode o install.sh do repositório")"
         fi ;;
     *) show "$file" ;;
 esac

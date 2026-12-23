@@ -1,0 +1,106 @@
+# Hyprland: vidro na cor do wallpaper
+
+[English](README.md) · **Português**
+
+Minha configuração do Hyprland (0.57, em Lua) no Arch Linux. A barra e o
+Alt+Tab são de vidro fosco e mudam de cor sozinhos conforme o wallpaper.
+
+![A barra com quatro wallpapers diferentes](docs/barra.png)
+
+![Alt+Tab](docs/alttab.png)
+
+## O que tem
+
+- **Barra em três ilhas** (Waybar): workspaces, apps abertos no centro como um
+  dock, e bandeja, rede, volume e relógio.
+- **Alt+Tab** com ícones, da janela mais recente à mais antiga. Inclui as
+  minimizadas e as dos scratchpads.
+- **Cor do wallpaper:** a cada troca, a cor principal da imagem tinge o vidro.
+- **Minimizar janelas**, que o Hyprland não tem: `Super+Z`, ou clique na barra.
+- **Scratchpads** para Spotify, Discord e btop.
+- **Wallpaper animado:** imagem, GIF ou vídeo.
+- Menu de apps, histórico de cópias, emojis, gravação de tela, central de
+  notificações, tela de bloqueio e menu de saída.
+
+## Como instalar
+
+Precisa do Arch Linux (ou derivado) e do Hyprland 0.57 ou mais novo, porque a
+configuração é em Lua.
+
+```bash
+git clone https://github.com/reenji/hyprland-dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./install.sh --portuguese
+```
+
+Sem `--portuguese`, menus, avisos e barra ficam em inglês. Com ele, os apps
+abertos no Hyprland também passam a usar português. Para trocar depois, rode
+`./install.sh --links` (inglês) ou `./install.sh --links --portuguese` e entre
+de novo na sessão.
+
+O instalador atualiza o sistema, instala os pacotes (oficiais e quatro do AUR)
+e cria links em `~/.config` para esta pasta, então **não apague a pasta
+depois**. O que já existia vai para `~/.config/backup-dotfiles-<data>`.
+
+Se já tem os pacotes, `./install.sh --links --portuguese` só liga as
+configurações.
+
+Depois:
+
+1. Coloque imagens, GIFs ou vídeos em `~/Pictures/Wallpapers` (os meus não vêm
+   junto, por direitos autorais).
+2. Ajuste `hypr/modules/monitors.lua`: está para um monitor 1920x1080 a 165 Hz
+   na saída `DP-3`. Os outros usam a resolução preferida.
+3. Encerre a sessão e entre no Hyprland.
+4. Escolha o wallpaper com `Super+W`.
+
+### Para desfazer
+
+Apague os links de `~/.config` (`colors`, `hypr`, `rofi`, `swaync`, `viegphunt`,
+`waybar`, `wlogout` e `kitty/kitty.conf`) e mova de volta o que está no backup.
+
+## Atalhos
+
+`Super+H` mostra a lista completa na tela.
+
+| Atalho | O que faz |
+|---|---|
+| `Super` | Menu de apps |
+| `Super+Enter` / `E` / `B` | Terminal / arquivos / navegador |
+| `Alt+Tab` | Alternar janelas (`Shift` volta, `Esc` cancela) |
+| `Super+Q` | Fechar a janela |
+| `Super+Z` / `Super+Shift+Z` | Minimizar / restaurar a última |
+| `Super+Shift+Enter` | Maximizar |
+| `Super+F` | Janela flutuante |
+| `Super+setas` | Mudar o foco (`Shift` troca de lugar, `Ctrl` redimensiona) |
+| `Super+1` a `0` | Ir para o workspace (`Shift` leva a janela) |
+| `Super+M` / `D` / `Tab` | Spotify / Discord / btop |
+| `Super+W` / `Super+Shift+W` | Escolher wallpaper / aleatório |
+| `Super+V` / `Super+.` | Histórico de cópias / emojis |
+| `Print` / `Super+Print` | Capturar uma área / a tela |
+| `Super+Shift+R` | Gravar a tela (liga e desliga) |
+| `Super+L` / `Super+Shift+M` | Bloquear / sair |
+
+`Page Down` liga e desliga o microfone do Discord em qualquer lugar. Se usa essa
+tecla para rolar páginas, apague a última linha de `hypr/modules/binds.lua`.
+
+## Onde mexer
+
+| Quero mudar | Arquivo |
+|---|---|
+| Atalhos | `hypr/modules/binds.lua` |
+| Textos dos menus | scripts em `viegphunt/` (`t "English" "Português"`) |
+| Bordas, espaços, animações, desfoque | `hypr/modules/look.lua` |
+| Visual da barra | `waybar/style.css` |
+| O que aparece na barra | `waybar/config` |
+| Visual do Alt+Tab | `CSS` em `viegphunt/alttab.py` |
+| Força da cor do wallpaper | `glass_colors.py` em `viegphunt/` |
+
+A pasta `kde/` é à parte: um visual de macOS para o Plasma, que o instalador não
+aplica.
+
+## Créditos
+
+Baseado nos [dotfiles do ViegPhunt](https://github.com/ViegPhunt/Dotfiles)
+(licença MIT, em `licenses/`), convertidos para Lua. Cores do
+[Catppuccin Mocha](https://github.com/catppuccin/catppuccin).

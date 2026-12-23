@@ -1,14 +1,36 @@
 #!/usr/bin/env bash
 # Instala os pacotes (Arch Linux) e liga as configurações em ~/.config.
-# Uso: ./install.sh          pacotes e configurações
-#      ./install.sh --links  só as configurações, sem instalar nada
 # Rode como usuário normal: só os comandos com sudo alteram o sistema.
 set -euo pipefail
-[ "$EUID" -ne 0 ] || { echo "Não rode com sudo."; exit 1; }
+
+lang=en install=yes
+usage() {
+    cat <<'U'
+Usage: ./install.sh [--portuguese] [--links]
+  --portuguese  everything in Brazilian Portuguese (default: English)
+                tudo em português do Brasil (padrão: inglês)
+  --links       only link the configuration, without installing packages
+                só liga as configurações, sem instalar pacotes
+U
+}
+for arg in "$@"; do
+    case "$arg" in
+        --portuguese) lang=pt ;;
+        --links) install=no ;;
+        -h | --help) usage; exit ;;
+        *) usage >&2; exit 1 ;;
+    esac
+done
+t() { if [ "$lang" = pt ]; then echo "$2"; else echo "$1"; fi; }
+
+[ "$EUID" -ne 0 ] || { t "Do not run this with sudo." "Não rode com sudo."; exit 1; }
 here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 
 packages() {
-    command -v pacman >/dev/null || { echo "Este instalador é só para Arch Linux e derivados."; exit 1; }
+    command -v pacman >/dev/null || {
+        t "This installer only supports Arch Linux and derivatives." "Este instalador é só para Arch Linux e derivados."
+        exit 1
+    }
 
     # sudo: atualiza o sistema e instala os pacotes oficiais.
     sudo pacman -Syu --needed \
@@ -40,6 +62,13 @@ whitesur-icon-theme 96a14475f7e05f7e0315b416c7faf03b5f2b5c60
 mpvpaper 722e4f19d16466d5e96650bc14294bbebe00c822
 P
     rm -rf "$build"
+
+    # sudo: gera o idioma português, usado pelos apps na sessão do Hyprland.
+    # O idioma do resto do sistema não muda.
+    if [ "$lang" = pt ] && ! locale -a | grep -qx pt_BR.utf8; then
+        sudo sed -i 's/^#[[:space:]]*\(pt_BR\.UTF-8 UTF-8\)/\1/' /etc/locale.gen
+        sudo locale-gen
+    fi
 }
 
 # Liga ~/.config/<item> a este repositório. O que já existia vai para o backup.
@@ -54,14 +83,10 @@ link() {
     fi
     mkdir -p "$(dirname "$target")"
     ln -s "$source" "$target"
-    echo "Ligado: $target"
+    echo "$(t Linked Ligado): $target"
 }
 
-case "${1:-}" in
-    --links) ;;
-    "") packages ;;
-    *) sed -n '2,5s/^# //p' "$0"; exit 1 ;;
-esac
+[ "$install" = no ] || packages
 
 for item in colors hypr rofi swaync viegphunt waybar wlogout kitty/kitty.conf; do
     link "$item"
@@ -69,6 +94,11 @@ done
 mkdir -p ~/Pictures/Wallpapers ~/Pictures/Screenshots ~/.cache
 touch ~/.cache/glass.css
 
+# Lido por viegphunt/lang.sh e hypr/modules/session.lua.
+echo "$lang" > ~/.config/dotfiles-lang
+
 echo
-echo "Pronto. Coloque imagens, GIFs ou vídeos em ~/Pictures/Wallpapers, ajuste"
-echo "hypr/modules/monitors.lua ao seu monitor e entre na sessão Hyprland."
+t "Done. Put images, GIFs or videos in ~/Pictures/Wallpapers, adjust
+hypr/modules/monitors.lua to your monitor and log in to the Hyprland session." \
+  "Pronto. Coloque imagens, GIFs ou vídeos em ~/Pictures/Wallpapers, ajuste
+hypr/modules/monitors.lua ao seu monitor e entre na sessão Hyprland."

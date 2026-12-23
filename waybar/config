@@ -1,4 +1,7 @@
 {
+    // Textos no idioma escolhido (viegphunt/start_bar.sh).
+    "include": ["~/.cache/waybar-lang.json"],
+
     "modules-left": ["custom/power", "hyprland/workspaces"],
     "modules-center": ["wlr/taskbar"],
     "modules-right": ["tray", "network", "pulseaudio", "clock"],
@@ -37,8 +40,6 @@
     "network": {
         "format-wifi": "    {essid}",
         "format-ethernet": "    Ethernet",
-        "format-linked": "    Linked (No IP)",
-        "format-disconnected": "    Disconnected",
         "tooltip": false,
     },
 

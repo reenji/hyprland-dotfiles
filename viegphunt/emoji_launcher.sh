@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
+. ~/.config/viegphunt/lang.sh
 
 pkill -x rofi
 
-rofi -show emoji
+rofi "${rofi_lang[@]}" -show emoji

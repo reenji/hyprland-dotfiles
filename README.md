@@ -1,97 +1,103 @@
-# Hyprland: vidro na cor do wallpaper
+# Hyprland: glass tinted by your wallpaper
 
-Minha configuração do Hyprland (0.57, em Lua) no Arch Linux. A barra e o
-Alt+Tab são de vidro fosco e mudam de cor sozinhos conforme o wallpaper.
+**English** · [Português](README.pt-BR.md)
 
-![A barra com quatro wallpapers diferentes](docs/barra.png)
+My Hyprland setup (0.57, configured in Lua) on Arch Linux. The bar and the
+Alt+Tab switcher are frosted glass, and take their colour from the wallpaper.
+
+![The bar with four different wallpapers](docs/barra.png)
 
 ![Alt+Tab](docs/alttab.png)
 
-## O que tem
+## Features
 
-- **Barra em três ilhas** (Waybar): workspaces, apps abertos no centro como um
-  dock, e bandeja, rede, volume e relógio.
-- **Alt+Tab** com ícones, da janela mais recente à mais antiga. Inclui as
-  minimizadas e as dos scratchpads.
-- **Cor do wallpaper:** a cada troca, a cor principal da imagem tinge o vidro.
-- **Minimizar janelas**, que o Hyprland não tem: `Super+Z`, ou clique na barra.
-- **Scratchpads** para Spotify, Discord e btop.
-- **Wallpaper animado:** imagem, GIF ou vídeo.
-- Menu de apps, histórico de cópias, emojis, gravação de tela, central de
-  notificações, tela de bloqueio e menu de saída.
+- **Bar in three islands** (Waybar): workspaces; open apps in the centre, like a
+  dock; tray, network, volume and clock.
+- **Alt+Tab** with icons, most recent window first. Includes minimized and
+  scratchpad windows.
+- **Wallpaper colours:** the main colour of each new wallpaper tints the glass.
+- **Minimize windows**, which Hyprland lacks: `Super+Z`, or click in the bar.
+- **Scratchpads** for Spotify, Discord and btop.
+- **Live wallpapers:** image, GIF or video.
+- App menu, clipboard history, emojis, screen recording, notification center,
+  lock screen and logout menu.
 
-## Como instalar
+## Install
 
-Precisa do Arch Linux (ou derivado) e do Hyprland 0.57 ou mais novo, porque a
-configuração é em Lua.
+You need Arch Linux (or a derivative) and Hyprland 0.57 or newer, since the
+configuration is written in Lua.
 
 ```bash
-git clone https://github.com/USUARIO/REPOSITORIO.git ~/dotfiles
+git clone https://github.com/reenji/hyprland-dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh
 ```
 
-O instalador atualiza o sistema, instala os pacotes (oficiais e quatro do AUR)
-e cria links em `~/.config` para esta pasta, então **não apague a pasta
-depois**. O que já existia vai para `~/.config/backup-dotfiles-<data>`.
+Everything is in English by default. For Brazilian Portuguese, use
+`./install.sh --portuguese`.
 
-Se já tem os pacotes, `./install.sh --links` só liga as configurações.
+The installer updates the system, installs the packages (official ones plus four
+from the AUR) and links this folder into `~/.config`, so **keep the folder**.
+Existing configuration is moved to `~/.config/backup-dotfiles-<date>`.
 
-Depois:
+If you already have the packages, `./install.sh --links` only links the
+configuration.
 
-1. Coloque imagens, GIFs ou vídeos em `~/Pictures/Wallpapers` (os meus não vêm
-   junto, por direitos autorais).
-2. Ajuste `hypr/modules/monitors.lua`: está para um monitor 1920x1080 a 165 Hz
-   na saída `DP-3`. Os outros usam a resolução preferida.
-3. Encerre a sessão e entre no Hyprland.
-4. Escolha o wallpaper com `Super+W`.
+Then:
 
-### Para desfazer
+1. Put images, GIFs or videos in `~/Pictures/Wallpapers` (mine are not included,
+   for copyright reasons).
+2. Adjust `hypr/modules/monitors.lua`: it is set for a 1920x1080 165 Hz monitor on
+   `DP-3`. Other outputs use their preferred mode.
+3. Log out and log in to Hyprland.
+4. Pick a wallpaper with `Super+W`.
 
-Apague os links de `~/.config` (`colors`, `hypr`, `rofi`, `swaync`, `viegphunt`,
-`waybar`, `wlogout` e `kitty/kitty.conf`) e mova de volta o que está no backup.
+### Undo
 
-## Atalhos
+Delete the links in `~/.config` (`colors`, `hypr`, `rofi`, `swaync`, `viegphunt`,
+`waybar`, `wlogout` and `kitty/kitty.conf`) and move your backup back.
 
-`Super+H` mostra a lista completa na tela.
+## Shortcuts
 
-| Atalho | O que faz |
+`Super+H` shows the full list on screen.
+
+| Shortcut | Action |
 |---|---|
-| `Super` | Menu de apps |
-| `Super+Enter` / `E` / `B` | Terminal / arquivos / navegador |
-| `Alt+Tab` | Alternar janelas (`Shift` volta, `Esc` cancela) |
-| `Super+Q` | Fechar a janela |
-| `Super+Z` / `Super+Shift+Z` | Minimizar / restaurar a última |
-| `Super+Shift+Enter` | Maximizar |
-| `Super+F` | Janela flutuante |
-| `Super+setas` | Mudar o foco (`Shift` troca de lugar, `Ctrl` redimensiona) |
-| `Super+1` a `0` | Ir para o workspace (`Shift` leva a janela) |
+| `Super` | App menu |
+| `Super+Enter` / `E` / `B` | Terminal / files / browser |
+| `Alt+Tab` | Switch windows (`Shift` goes back, `Esc` cancels) |
+| `Super+Q` | Close window |
+| `Super+Z` / `Super+Shift+Z` | Minimize / restore the last one |
+| `Super+Shift+Enter` | Maximize |
+| `Super+F` | Floating window |
+| `Super+arrows` | Move focus (`Shift` swaps, `Ctrl` resizes) |
+| `Super+1` to `0` | Go to workspace (`Shift` moves the window) |
 | `Super+M` / `D` / `Tab` | Spotify / Discord / btop |
-| `Super+W` / `Super+Shift+W` | Escolher wallpaper / aleatório |
-| `Super+V` / `Super+.` | Histórico de cópias / emojis |
-| `Print` / `Super+Print` | Capturar uma área / a tela |
-| `Super+Shift+R` | Gravar a tela (liga e desliga) |
-| `Super+L` / `Super+Shift+M` | Bloquear / sair |
+| `Super+W` / `Super+Shift+W` | Choose wallpaper / random |
+| `Super+V` / `Super+.` | Clipboard history / emojis |
+| `Print` / `Super+Print` | Capture an area / the screen |
+| `Super+Shift+R` | Record the screen (toggle) |
+| `Super+L` / `Super+Shift+M` | Lock / exit |
 
-`Page Down` liga e desliga o microfone do Discord em qualquer lugar. Se usa essa
-tecla para rolar páginas, apague a última linha de `hypr/modules/binds.lua`.
+`Page Down` toggles the Discord microphone everywhere. If you use that key to
+scroll, delete the last line of `hypr/modules/binds.lua`.
 
-## Onde mexer
+## Customize
 
-| Quero mudar | Arquivo |
+| To change | Edit |
 |---|---|
-| Atalhos | `hypr/modules/binds.lua` |
-| Bordas, espaços, animações, desfoque | `hypr/modules/look.lua` |
-| Visual da barra | `waybar/style.css` |
-| O que aparece na barra | `waybar/config` |
-| Visual do Alt+Tab | `CSS` em `viegphunt/alttab.py` |
-| Força da cor do wallpaper | `glass_colors.py` em `viegphunt/` |
+| Shortcuts | `hypr/modules/binds.lua` |
+| Borders, gaps, animations, blur | `hypr/modules/look.lua` |
+| Bar style | `waybar/style.css` |
+| Bar contents | `waybar/config` |
+| Alt+Tab style | `CSS` in `viegphunt/alttab.py` |
+| Strength of the wallpaper colour | `viegphunt/glass_colors.py` |
 
-A pasta `kde/` é à parte: um visual de macOS para o Plasma, que o instalador não
-aplica.
+Comments in the code are in Portuguese. The `kde/` folder is separate: a macOS
+look for Plasma that the installer does not apply.
 
-## Créditos
+## Credits
 
-Baseado nos [dotfiles do ViegPhunt](https://github.com/ViegPhunt/Dotfiles)
-(licença MIT, em `licenses/`), convertidos para Lua. Cores do
+Based on [ViegPhunt's dotfiles](https://github.com/ViegPhunt/Dotfiles) (MIT
+license, in `licenses/`), converted to Lua. Colours from
 [Catppuccin Mocha](https://github.com/catppuccin/catppuccin).
