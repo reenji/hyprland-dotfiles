@@ -60,7 +60,7 @@ case "${file,,}" in
         if command -v mpvpaper >/dev/null; then
             # Pauses when covered or when a window is full screen.
             setsid -f mpvpaper --auto-pause --auto-mode FULL \
-                -o "no-audio loop-file=inf hwdec=auto panscan=1.0" ALL "$file" &>/dev/null 9>&-
+                -o "no-audio loop-file=inf hwdec=auto hwdec-threads=1 panscan=1.0" ALL "$file" &>/dev/null 9>&-
         else
             notify-send -a Wallpaper "$(t "mpvpaper is missing" "Falta o mpvpaper")" \
                 "$(t "Run install.sh from the repository" "Rode o install.sh do repositório")"
