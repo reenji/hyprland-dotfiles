@@ -40,10 +40,21 @@ local function restore(win)
     hl.dispatch(hl.dsp.focus({ window = win }))
 end
 
--- Pedido vindo da barra ou do botão de minimizar do próprio app.
+-- Pedido vindo da barra; o dos próprios apps o Hyprland 0.57 descarta.
 hl.on("window.minimize", function(win, state)
     if state then minimize(win) else restore(win) end
 end)
+
+-- "Ocultar" no aviso de tela compartilhada do Brave é um desses pedidos
+-- descartados: aqui o clique no link, na ponta direita, minimiza o aviso.
+-- shortcut: posição fixa do link, trocar quando o Hyprland repassar o pedido.
+hl.bind("mouse:272", function()
+    local win, cur = hl.get_active_window(), hl.get_cursor_pos()
+    if not win or not cur or win.class ~= "" or not win.floating then return end
+    if not (win.title:find("compartilhando") or win.title:find("sharing")) then return end
+    local right, top = win.at.x + win.size.x - cur.x, cur.y - win.at.y
+    if right >= 0 and right <= 75 and top >= 0 and top <= win.size.y then minimize(win) end
+end, { non_consuming = true, release = true })
 
 -- Clicar na barra foca a janela; se estava minimizada, ela volta.
 hl.on("window.active", restore)

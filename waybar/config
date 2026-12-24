@@ -32,7 +32,9 @@
         "on-click": "minimize-raise",
         "on-click-middle": "close",
         "cursor": true,
-        "ignore-list": ["Spotify"], // fica só na bandeja
+        // O Spotify fica só na bandeja; "" são as janelas sem nome de app, como o
+        // aviso de tela compartilhada do Brave (a barra lhe dava um ícone qualquer).
+        "ignore-list": ["Spotify", ""],
     },
 
     "tray": {
