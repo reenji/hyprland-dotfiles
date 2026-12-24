@@ -40,10 +40,21 @@ local function restore(win)
     hl.dispatch(hl.dsp.focus({ window = win }))
 end
 
--- Requests from the bar or from the app's own minimize button.
+-- Requests from the bar; Hyprland 0.57 drops the ones from the apps themselves.
 hl.on("window.minimize", function(win, state)
     if state then minimize(win) else restore(win) end
 end)
+
+-- "Hide" in Brave's screen sharing notice is one of those dropped requests:
+-- here, clicking the link, at the right end, minimizes the notice.
+-- shortcut: fixed link position, replace when Hyprland forwards the request.
+hl.bind("mouse:272", function()
+    local win, cur = hl.get_active_window(), hl.get_cursor_pos()
+    if not win or not cur or win.class ~= "" or not win.floating then return end
+    if not (win.title:find("compartilhando") or win.title:find("sharing")) then return end
+    local right, top = win.at.x + win.size.x - cur.x, cur.y - win.at.y
+    if right >= 0 and right <= 75 and top >= 0 and top <= win.size.y then minimize(win) end
+end, { non_consuming = true, release = true })
 
 -- Clicking in the bar focuses the window; if it was minimized, it comes back.
 hl.on("window.active", restore)

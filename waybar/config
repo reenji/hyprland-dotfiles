@@ -32,7 +32,9 @@
         "on-click": "minimize-raise",
         "on-click-middle": "close",
         "cursor": true,
-        "ignore-list": ["Spotify"], // only in the tray
+        // Spotify stays only in the tray; "" are windows with no app name, like
+        // Brave's screen sharing notice (the bar gave it a random icon).
+        "ignore-list": ["Spotify", ""],
     },
 
     "tray": {
