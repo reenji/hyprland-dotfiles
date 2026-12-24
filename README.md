@@ -68,7 +68,8 @@ Then:
    `~/Pictures/Wallpapers`. Add your own images, GIFs or videos there.
 2. Adjust `hypr/modules/monitors.lua`: it is set for a 1920x1080 165 Hz monitor on
    `DP-3`. Other outputs use their preferred mode.
-3. Log out and log in to Hyprland.
+3. Restart the PC and log in to Hyprland. Without the restart, apps with sound may
+   close on their own.
 4. Pick a wallpaper with `Super+W`.
 
 ### Terminal GIF
