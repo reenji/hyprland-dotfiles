@@ -44,13 +44,14 @@ packages() {
     }
 
     # sudo: atualiza o sistema e instala os pacotes oficiais.
+    # rtkit: o PipeWire não o puxa, e sem ele o áudio pipoca quando a CPU enche.
     sudo pacman -Syu --needed \
         hyprland hyprlock hyprshot xdg-desktop-portal-hyprland xdg-desktop-portal-gtk \
         polkit-kde-agent plasma-integration \
         waybar swaync rofi rofi-emoji awww kitty fastfetch jq \
         python python-gobject gtk3 gtk-layer-shell \
         networkmanager network-manager-applet \
-        wireplumber pipewire-pulse libpulse pavucontrol playerctl easyeffects lsp-plugins-lv2 swayosd \
+        wireplumber pipewire-pulse rtkit libpulse pavucontrol playerctl easyeffects lsp-plugins-lv2 swayosd \
         thunar tumbler gvfs btop firefox discord spotify-launcher \
         ttf-jetbrains-mono-nerd inter-font adw-gtk-theme \
         cliphist wl-clipboard gpu-screen-recorder ffmpeg libnotify mpv \
@@ -118,6 +119,8 @@ echo "$lang" > ~/.config/dotfiles-lang
 
 echo
 t "Done. The wallpapers are in ~/Pictures/Wallpapers (add your own there). Adjust
-hypr/modules/monitors.lua to your monitor and log in to the Hyprland session." \
+hypr/modules/monitors.lua to your monitor, restart the PC (otherwise apps with sound
+may close on their own) and log in to the Hyprland session." \
   "Pronto. Os wallpapers estão em ~/Pictures/Wallpapers (ponha os seus lá também). Ajuste
-hypr/modules/monitors.lua ao seu monitor e entre na sessão Hyprland."
+hypr/modules/monitors.lua ao seu monitor, reinicie o PC (sem isso, programas com som
+podem fechar sozinhos) e entre na sessão Hyprland."
