@@ -104,6 +104,7 @@ of `pipewire`), the `fastfetch/shell.sh` line in `~/.bashrc`, and move your back
 | `Super+Q` | Close window |
 | `Super+Z` / `Super+Shift+Z` | Minimize / restore the last one |
 | `Super+Shift+Enter` | Maximize |
+| `Super+F11` | Fullscreen |
 | `Super+F` | Floating window |
 | `Super+arrows` | Move focus (`Shift` swaps, `Ctrl` resizes) |
 | `Super+1` to `0` | Go to workspace (`Shift` moves the window) |

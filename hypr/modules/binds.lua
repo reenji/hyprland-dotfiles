@@ -58,6 +58,7 @@ end
 hl.bind(mod .. " + J", hl.dsp.focus({ direction = "down" }))
 hl.bind(mod .. " + K", hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. " + SHIFT + Return", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+hl.bind(mod .. " + F11", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind(mod .. " + CTRL + Return", hl.dsp.layout("swapwithmaster master"))
 hl.bind(mod .. " + R", hl.dsp.layout("orientationnext"))
 
