@@ -1,9 +1,10 @@
 -- Minimizing, which Hyprland lacks: the window goes to a special workspace that
 -- is never shown, and stays in the bar (Waybar's wlr/taskbar).
+local pads = require("modules.scratchpads")
+
 local name = "minimized"
 local box  = "special:" .. name
 local last = {} -- addresses, oldest to newest
-local from = {} -- address -> scratchpad the window came from
 
 local function is_minimized(win)
     return win and win.workspace and win.workspace.name == box
@@ -11,34 +12,56 @@ end
 
 local function minimize(win)
     if not win or not win.workspace or is_minimized(win) then return end
-    local pad = win.workspace.special and win.workspace.name or nil
-    -- Alone in its scratchpad: just close it. Moving the window would leave it
-    -- empty, and its shortcut would open the app again.
-    if pad and #hl.get_workspace_windows(pad) == 1 then
-        if win.workspace.visible then
-            hl.dispatch(hl.dsp.workspace.toggle_special((win.workspace.name:gsub("^special:", ""))))
-        end
-        return
+    -- Alone in a scratchpad: close it, or it would stay open and empty. For the
+    -- scratchpad's own app, that is enough.
+    local ws = win.workspace
+    if ws.special and #hl.get_workspace_windows(ws.name) == 1 then
+        if ws.visible then hl.dispatch(hl.dsp.workspace.toggle_special((ws.name:gsub("^special:", "")))) end
+        if not pads.is_guest(win) then return end
     end
     last[#last + 1] = win.address
-    from[win.address] = pad
     hl.dispatch(hl.dsp.window.move({ workspace = box, follow = false, window = win }))
 end
 
-local function restore(win)
-    if not is_minimized(win) then return end
-    -- Back to its original scratchpad; other windows, to the current workspace.
-    local ws = from[win.address] or hl.get_active_workspace()
+local function bring(win)
+    -- A scratchpad app goes back to it; other windows, to the current workspace.
+    local ws = pads.home(win) or hl.get_active_workspace()
     if not ws then return end
-    from[win.address] = nil
     hl.dispatch(hl.dsp.window.move({ workspace = ws, follow = false, window = win }))
-    -- Focusing a minimized window opens the special workspace; close it again.
+    -- Focusing the window opened the special workspace it was in, and an open
+    -- scratchpad would cover it: close it.
     local open = hl.get_active_special_workspace()
-    if open and open.name == box then
-        hl.dispatch(hl.dsp.workspace.toggle_special(name))
+    if open and open.name ~= ws then
+        hl.dispatch(hl.dsp.workspace.toggle_special((open.name:gsub("^special:", ""))))
     end
     hl.dispatch(hl.dsp.focus({ window = win }))
 end
+
+local function restore(win)
+    if is_minimized(win) then bring(win) end
+end
+
+-- Clicking in the bar focuses the window, which opens the special workspace it
+-- is in: a minimized one comes back, and a guest of a closed scratchpad comes
+-- without its app. The decision waits for focus to settle, because on opening
+-- Hyprland first focuses the last window used there.
+local function open_special()
+    local open = hl.get_active_special_workspace()
+    return open and open.name
+end
+
+pads.shown = open_special()
+local settle
+hl.on("workspace.special_active", function()
+    settle = hl.timer(function()
+        local open, win = open_special(), hl.get_active_window()
+        if win and win.workspace and win.workspace.name == open
+            and (open == box or open ~= pads.shown and pads.is_guest(win)) then
+            bring(win)
+        end
+        pads.shown = open_special()
+    end, { timeout = 1, type = "oneshot" })
+end)
 
 -- Requests from the bar; Hyprland 0.57 drops the ones from the apps themselves.
 hl.on("window.minimize", function(win, state)
@@ -55,9 +78,6 @@ hl.bind("mouse:272", function()
     local right, top = win.at.x + win.size.x - cur.x, cur.y - win.at.y
     if right >= 0 and right <= 75 and top >= 0 and top <= win.size.y then minimize(win) end
 end, { non_consuming = true, release = true })
-
--- Clicking in the bar focuses the window; if it was minimized, it comes back.
-hl.on("window.active", restore)
 
 hl.bind("SUPER + Z", function() minimize(hl.get_active_window()) end)
 hl.bind("SUPER + SHIFT + Z", function()
