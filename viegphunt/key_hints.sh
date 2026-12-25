@@ -26,6 +26,7 @@ Super + J / K           Focus down / up
 Super + Shift + arrows  Swap windows
 Super + Ctrl + arrows   Resize window
 Super + Shift + Enter   Maximize the focused window (toggle)
+Super + F11             Fullscreen, covering the bar (toggle)
 Super + Ctrl + Enter    Make it the main window
 Super + R               Rotate the layout
 Super + 1 to 0          Go to workspace
@@ -64,6 +65,7 @@ Super + J / K           Foco para baixo / para cima
 Super + Shift + setas   Trocar a janela de lugar
 Super + Ctrl + setas    Redimensionar a janela
 Super + Shift + Enter   Maximizar a janela em foco (liga e desliga)
+Super + F11             Tela cheia, cobrindo a barra (liga e desliga)
 Super + Ctrl + Enter    Tornar a janela principal
 Super + R               Girar o layout
 Super + 1 a 0           Ir para o workspace

@@ -107,6 +107,7 @@ que está no backup.
 | `Super+Q` | Fechar a janela |
 | `Super+Z` / `Super+Shift+Z` | Minimizar / restaurar a última |
 | `Super+Shift+Enter` | Maximizar |
+| `Super+F11` | Tela cheia |
 | `Super+F` | Janela flutuante |
 | `Super+setas` | Mudar o foco (`Shift` troca de lugar, `Ctrl` redimensiona) |
 | `Super+1` a `0` | Ir para o workspace (`Shift` leva a janela) |
